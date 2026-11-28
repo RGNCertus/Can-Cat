@@ -1,70 +1,50 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Can&Cat | Iniciar sesión</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
-</head>
-<body class="pagina-formulario">
 
-    <header class="encabezado">
-        <a th:href="@{/}" class="logo">
-            <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat">
-        </a>
-        <a th:href="@{/}" class="volver">Volver al inicio</a>
+<head th:replace="~{fragments/layout :: head('Can&Cat | Iniciar sesión')}"></head>
+
+<body class="bg-light">
+    <header class="bg-white shadow-sm py-3 mb-5">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a th:href="@{/}" class="logo">
+                <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat" style="height: 50px;">
+            </a>
+            <a th:href="@{/}" class="text-decoration-none text-muted">Volver al inicio</a>
+        </div>
     </header>
 
-    <main class="contenedor-formulario">
+    <main class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+        <div class="card shadow border-0" style="max-width: 450px; width: 100%;">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <img th:src="@{/img/logo.png}" alt="Logo" style="height: 70px;" class="mb-3">
+                    <p class="text-muted">¡Qué bueno tenerte de vuelta!</p>
+                </div>
 
-        <section class="tarjeta-formulario">
-            <div class="formulario-logo">
-                <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat" class="logo-login">
-                <p>¡Qué bueno tenerte de vuelta!</p>
+                <h3 class="fw-bold text-danger mb-2">Iniciar sesión</h3>
+                <p class="text-muted small mb-4">Ingresa tus datos para acceder a tu cuenta.</p>
+
+                <form>
+                    <div class="mb-3">
+                        <label for="correo" class="form-label fw-bold small">Correo electrónico</label>
+                        <input type="email" class="form-control" id="correo" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="contrasena" class="form-label fw-bold small">Contraseña</label>
+                        <input type="password" class="form-control" id="contrasena" placeholder="Ingresa tu contraseña" required>
+                    </div>
+                    <button type="submit" class="btn btn-danger w-100 py-2">Iniciar sesión</button>
+                </form>
+
+                <p class="text-center text-muted small mt-4 mb-0">
+                    ¿Todavía no tienes una cuenta? <a th:href="@{/registro}" class="text-danger text-decoration-none fw-bold">Regístrate aquí</a>
+                </p>
             </div>
-
-            <h2>Iniciar sesión</h2>
-            <p class="texto-ayuda">Ingresa tus datos para acceder a tu cuenta.</p>
-
-            <form>
-                <div class="campo">
-                    <label for="correo">Correo electrónico</label>
-                    <input
-                        type="email"
-                        id="correo"
-                        name="correo"
-                        placeholder="ejemplo@correo.com"
-                        required
-                    >
-                </div>
-
-                <div class="campo">
-                    <label for="contrasena">Contraseña</label>
-                    <input
-                        type="password"
-                        id="contrasena"
-                        name="contrasena"
-                        placeholder="Ingresa tu contraseña"
-                        required
-                    >
-                </div>
-
-                <button type="submit" class="boton boton-completo">
-                    Iniciar sesión
-                </button>
-            </form>
-
-            <p class="texto-registro">
-                ¿Todavía no tienes una cuenta?
-                <a th:href="@{/registro}">Regístrate aquí</a>
-            </p>
-        </section>
-
+        </div>
     </main>
 
-    <footer class="pie pie-simple">
+    <footer class="text-center text-muted py-4 small">
         <p>© 2026 Can&Cat. Todos los derechos reservados.</p>
     </footer>
-
 </body>
 </html>

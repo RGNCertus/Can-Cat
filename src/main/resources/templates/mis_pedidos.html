@@ -1,90 +1,63 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Can&Cat | Mis pedidos</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
-</head>
+
+<head th:replace="~{fragments/layout :: head('Can&Cat | Mis pedidos')}"></head>
+
 <body>
+    <header th:replace="~{fragments/layout :: header}"></header>
 
-    <header class="encabezado">
-        <a th:href="@{/}" class="logo">
-            <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat">
-        </a>
-
-        <nav class="navegacion">
-            <a th:href="@{/}">Inicio</a>
-            <a th:href="@{/catalogo}">Productos</a>
-            <a th:href="@{/mis_pedidos}" class="activo">Mis pedidos</a>
-        </nav>
-
-        <div class="acciones">
-            <a th:href="@{/perfil}" class="enlace-login">Mi perfil</a>
-            <a th:href="@{/carrito}" class="carrito">Carrito</a>
-        </div>
-    </header>
-
-    <main class="seccion">
-
-        <div class="titulo-seccion">
-            <h2>Mis pedidos</h2>
-            <p>Consulta tus compras y revisa su estado.</p>
+    <main class="container py-5">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold text-danger">Mis pedidos</h2>
+            <p class="text-muted">Consulta tus compras y revisa su estado.</p>
         </div>
 
-        <section class="tabla-pedidos">
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>N.º de pedido</th>
-                        <th>Fecha</th>
-                        <th>Total</th>
-                        <th>Estado</th>
-                        <th>Acción</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>#0001</td>
-                        <td>10/11/2026</td>
-                        <td>S/ 121.00</td>
-                        <td><span class="estado estado-pendiente">Pendiente</span></td>
-                        <td><a th:href="@{/confirmacion}">Ver detalle</a></td>
-                    </tr>
-
-                    <tr>
-                        <td>#0002</td>
-                        <td>05/11/2026</td>
-                        <td>S/ 85.00</td>
-                        <td><span class="estado estado-proceso">En preparación</span></td>
-                        <td><a th:href="@{/confirmacion}">Ver detalle</a></td>
-                    </tr>
-
-                    <tr>
-                        <td>#0003</td>
-                        <td>01/11/2026</td>
-                        <td>S/ 32.00</td>
-                        <td><span class="estado estado-entregado">Entregado</span></td>
-                        <td><a th:href="@{/confirmacion}">Ver detalle</a></td>
-                    </tr>
-                </tbody>
-            </table>
-
-        </section>
-
-        <div class="centrado">
-            <a th:href="@{/catalogo}" class="boton">Seguir comprando</a>
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th class="py-3 px-4">N.º de pedido</th>
+                                <th class="py-3">Fecha</th>
+                                <th class="py-3">Total</th>
+                                <th class="py-3">Estado</th>
+                                <th class="py-3 text-end px-4">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="py-3 px-4 fw-bold">#0001</td>
+                                <td class="py-3">10/11/2026</td>
+                                <td class="py-3">S/ 121.00</td>
+                                <td class="py-3"><span class="badge bg-warning text-dark">Pendiente</span></td>
+                                <td class="py-3 text-end px-4"><a th:href="@{/confirmacion}" class="text-danger text-decoration-none fw-bold">Ver detalle</a></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 fw-bold">#0002</td>
+                                <td class="py-3">05/11/2026</td>
+                                <td class="py-3">S/ 85.00</td>
+                                <td class="py-3"><span class="badge bg-info text-dark">En preparación</span></td>
+                                <td class="py-3 text-end px-4"><a th:href="@{/confirmacion}" class="text-danger text-decoration-none fw-bold">Ver detalle</a></td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 fw-bold">#0003</td>
+                                <td class="py-3">01/11/2026</td>
+                                <td class="py-3">S/ 32.00</td>
+                                <td class="py-3"><span class="badge bg-success">Entregado</span></td>
+                                <td class="py-3 text-end px-4"><a th:href="@{/confirmacion}" class="text-danger text-decoration-none fw-bold">Ver detalle</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
         </div>
 
+        <div class="text-center mt-5">
+            <a th:href="@{/catalogo}" class="btn btn-danger px-5">Seguir comprando</a>
+        </div>
     </main>
 
-    <footer class="pie">
-        <h2>Can&Cat</h2>
-        <p>Todo lo que tus mascotas necesitan, en un solo lugar.</p>
-        <p class="copyright">© 2026 Can&Cat. Todos los derechos reservados.</p>
-    </footer>
-
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
 </body>
 </html>

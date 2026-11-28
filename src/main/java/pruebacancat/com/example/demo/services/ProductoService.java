@@ -15,4 +15,16 @@ public class ProductoService {
     public List<Producto> obtenerDestacados() {
         return repository.findAll(); 
     }
+
+    public Producto selectOne(Integer id) {
+        return repository.findById(id).orElse(new Producto());
+    }
+
+    public Producto insertUpdate(Producto producto) {
+        return repository.save(producto);
+    }
+
+    public void delete(Integer id) {
+        repository.deleteById(id);
+    }
 }
