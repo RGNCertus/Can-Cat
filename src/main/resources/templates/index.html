@@ -1,113 +1,90 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Can&Cat | Inicio</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
-</head>
+
+<head th:replace="~{fragments/layout :: head('Can&Cat | Inicio')}"></head>
+
 <body>
 
-    <header class="encabezado">
-        <a th:href="@{/}" class="logo">
-            <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat">
-        </a>
-
-        <nav class="navegacion">
-            <a th:href="@{/}" class="activo">Inicio</a>
-            <a th:href="@{/catalogo}">Productos</a>
-            <a th:href="@{/mis_pedidos}">Mis pedidos</a>
-        </nav>
-
-        <div class="acciones">
-            <a th:href="@{/login}" class="enlace-login">Iniciar sesión</a>
-            <a th:href="@{/registro}" class="boton boton-pequeno">Registrarse</a>
-            <a th:href="@{/carrito}" class="carrito">Carrito</a>
-        </div>
-    </header>
+    <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
-
-        <section class="banner">
-            <div class="banner-contenido">
-                <p class="etiqueta">TODO PARA TUS MASCOTAS</p>
-                <h1>El cuidado que merecen, en un solo lugar</h1>
-                <p>
-                    Encuentra alimentos, juguetes, accesorios y productos
-                    de cuidado para tus perros y gatos.
-                </p>
-                <a th:href="@{/catalogo}" class="boton">Ver productos</a>
-            </div>
-
-            <div class="banner-imagen">
-                <img th:src="@{/img/banner.jpg}" alt="Productos para mascotas">
-            </div>
-        </section>
-
-        <section class="seccion">
-            <div class="titulo-seccion">
-                <h2>Explora nuestras categorías</h2>
-                <p>Encuentra lo que tu mascota necesita.</p>
-            </div>
-
-            <div class="categorias">
-                <a th:href="@{/catalogo}" class="categoria">
-                    <img th:src="@{/img/categoria1.jpg}" alt="Alimentos">
-                    <h3>Alimentos</h3>
-                </a>
-
-                <a th:href="@{/catalogo}" class="categoria">
-                    <img th:src="@{/img/categoria2.jpg}" alt="Juguetes">
-                    <h3>Juguetes</h3>
-                </a>
-
-                <a th:href="@{/catalogo}" class="categoria">
-                    <img th:src="@{/img/categoria3.jpg}" alt="Accesorios">
-                    <h3>Accesorios</h3>
-                </a>
-
-                <a th:href="@{/catalogo}" class="categoria">
-                    <img th:src="@{/img/categoria4.jpg}" alt="Cuidado e higiene">
-                    <h3>Cuidado e higiene</h3>
-                </a>
+        <section class="container py-5">
+            <div class="row align-items-center bg-light p-4 rounded shadow-sm">
+                <div class="col-md-6 mb-4 mb-md-0">
+                    <p class="text-uppercase text-danger fw-bold mb-1">Todo para tus mascotas</p>
+                    <h1 class="display-5 fw-bold mb-3">El cuidado que merecen, en un solo lugar</h1>
+                    <p class="lead text-muted mb-4">
+                        Encuentra alimentos, juguetes, accesorios y productos de cuidado para tus perros y gatos.
+                    </p>
+                    <a th:href="@{/catalogo}" class="btn btn-danger btn-lg">Ver productos</a>
+                </div>
+                <div class="col-md-6 text-center">
+                    <img th:src="@{/img/banner.jpg}" alt="Productos para mascotas" class="img-fluid rounded shadow">
+                </div>
             </div>
         </section>
 
-        <section class="seccion productos-destacados">
-            <div class="titulo-seccion">
-                <h2>Productos destacados</h2>
-                <p>Algunos productos que puedes encontrar en Can&Cat.</p>
+        <section class="container py-4">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Explora nuestras categorías</h2>
+                <p class="text-muted">Encuentra lo que tu mascota necesita.</p>
             </div>
 
-            <div class="productos">
+            <div class="row text-center">
+                <div class="col-6 col-md-3 mb-4">
+                    <a th:href="@{/catalogo}" class="text-decoration-none text-dark">
+                        <img th:src="@{/img/categoria1.jpg}" alt="Alimentos" class="img-fluid rounded-circle mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
+                        <h5>Alimentos</h5>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <a th:href="@{/catalogo}" class="text-decoration-none text-dark">
+                        <img th:src="@{/img/categoria2.jpg}" alt="Juguetes" class="img-fluid rounded-circle mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
+                        <h5>Juguetes</h5>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <a th:href="@{/catalogo}" class="text-decoration-none text-dark">
+                        <img th:src="@{/img/categoria3.jpg}" alt="Accesorios" class="img-fluid rounded-circle mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
+                        <h5>Accesorios</h5>
+                    </a>
+                </div>
+                <div class="col-6 col-md-3 mb-4">
+                    <a th:href="@{/catalogo}" class="text-decoration-none text-dark">
+                        <img th:src="@{/img/categoria4.jpg}" alt="Cuidado e higiene" class="img-fluid rounded-circle mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
+                        <h5>Cuidado e higiene</h5>
+                    </a>
+                </div>
+            </div>
+        </section>
 
-                <article class="producto" th:each="prod : ${productosDestacados}">
-                    <img th:src="${prod.imagenUrl}" alt="Producto">
-                    
-                    <div class="producto-info">
-                        <h3 th:text="${prod.nombre}">Nombre del Producto</h3>
-                        <p class="precio" th:text="'S/ ' + ${prod.precio}">S/ 0.00</p>
+        <section class="container py-5">
+            <div class="text-center mb-4">
+                <h2 class="fw-bold">Productos destacados</h2>
+                <p class="text-muted">Algunos productos que puedes encontrar en Can&Cat.</p>
+            </div>
 
-                        <a th:href="@{/producto/detalle/{id}(id=${prod.idProducto})}" class="boton boton-secundario">
-                            Ver producto
-                        </a>
+            <div class="row">
+                <div class="col-md-4 mb-4" th:each="prod : ${productosDestacados}">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img th:src="${prod.imagenUrl}" class="card-img-top" alt="Producto" style="height: 200px; object-fit: cover;">
+                        <div class="card-body text-center">
+                            <h5 class="card-title" th:text="${prod.nombre}">Nombre del Producto</h5>
+                            <p class="card-text text-danger fw-bold fs-5" th:text="'S/ ' + ${prod.precio}">S/ 0.00</p>
+                            <a th:href="@{/producto/detalle/{id}(id=${prod.idProducto})}" class="btn btn-outline-dark w-100">
+                                Ver producto
+                            </a>
+                        </div>
                     </div>
-                </article>
-
+                </div>
             </div>
 
-            <div class="centrado">
-                <a th:href="@{/catalogo}" class="boton">Ver todo el catálogo</a>
+            <div class="text-center mt-4">
+                <a th:href="@{/catalogo}" class="btn btn-danger btn-lg px-5">Ver todo el catálogo</a>
             </div>
         </section>
-
     </main>
-
-    <footer class="pie">
-        <h2>Can&Cat</h2>
-        <p>Todo lo que tus mascotas necesitan, en un solo lugar.</p>
-        <p class="copyright">© 2026 Can&Cat. Todos los derechos reservados.</p>
-    </footer>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
 </html>
