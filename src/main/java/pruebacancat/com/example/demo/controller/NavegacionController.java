@@ -1,9 +1,12 @@
 package pruebacancat.com.example.demo.controller;
 
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestParam;
 
 import pruebacancat.com.example.demo.entities.Producto;
 import pruebacancat.com.example.demo.services.ProductoService;
@@ -16,8 +19,17 @@ public class NavegacionController {
     private final ProductoService productoService;
 
     @GetMapping("/catalogo")
-    public String catalogo(Model model) {
-        model.addAttribute("listaProductos", productoService.obtenerDestacados()); 
+    public String catalogo(@RequestParam(name = "buscar", required = false) String buscar, Model model) {
+        List<Producto> productos;
+        
+        if (buscar != null && !buscar.isEmpty()) {
+            productos = productoService.buscarPorNombre(buscar);
+            model.addAttribute("textoBusqueda", buscar);
+        } else {
+            productos = productoService.obtenerDestacados();
+        }
+        
+        model.addAttribute("listaProductos", productos);
         return "catalogo"; 
     }
 

@@ -31,4 +31,8 @@ public class ProductoService {
     public Producto obtenerPorId(Integer id) {
         return repository.findById(id).orElse(null);
     }
+
+    public List<Producto> buscarPorNombre(String nombre) {
+        return repository.findByNombreContainingIgnoreCase(nombre);
+    }
 }

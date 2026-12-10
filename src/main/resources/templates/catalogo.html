@@ -16,10 +16,10 @@
 
         <div class="row justify-content-center mb-5">
             <div class="col-md-8 col-lg-6">
-                <div class="input-group">
-                    <input type="text" class="form-control" placeholder="Buscar un producto...">
-                    <button class="btn btn-danger" type="button">Buscar</button>
-                </div>
+                <form th:action="@{/catalogo}" method="get" class="input-group">
+                    <input type="text" name="buscar" class="form-control" placeholder="Buscar un producto..." th:value="${textoBusqueda}">
+                    <button class="btn btn-danger" type="submit">Buscar</button>
+                </form>
             </div>
         </div>
 
