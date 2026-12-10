@@ -4,6 +4,8 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+
+import pruebacancat.com.example.demo.entities.Producto;
 import pruebacancat.com.example.demo.services.ProductoService;
 import lombok.RequiredArgsConstructor;
 
@@ -55,7 +57,14 @@ public class NavegacionController {
     }
 
     @GetMapping("/producto/detalle/{id}")
-    public String detalleProducto(@PathVariable("id") Integer id) {
-        return "detalle_producto";
+    public String detalleProducto(@PathVariable("id") Integer id, Model model) {
+        Producto producto = productoService.obtenerPorId(id);
+        
+        if (producto != null) {
+            model.addAttribute("producto", producto);
+            return "detalle_producto";
+        } else {
+            return "redirect:/catalogo";
+        }
     }
 }

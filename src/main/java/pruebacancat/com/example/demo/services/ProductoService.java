@@ -27,4 +27,8 @@ public class ProductoService {
     public void delete(Integer id) {
         repository.deleteById(id);
     }
+
+    public Producto obtenerPorId(Integer id) {
+        return repository.findById(id).orElse(null);
+    }
 }
