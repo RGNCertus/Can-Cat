@@ -5,11 +5,13 @@ import java.util.List;
 
 import jakarta.servlet.http.HttpSession;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.server.ResponseStatusException;
 
 import pruebacancat.com.example.demo.entities.Cliente;
 import pruebacancat.com.example.demo.entities.Producto;
@@ -103,8 +105,9 @@ public class NavegacionController {
             model.addAttribute("producto", producto);
 
             return "detalle_producto";
-        }
+        } else {
 
-        return "redirect:/catalogo";
-    }
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
+        }
+      
 }
