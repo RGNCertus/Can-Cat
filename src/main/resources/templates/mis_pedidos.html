@@ -1,63 +1,156 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Can&Cat | Mis pedidos')}"></head>
+<head th:replace="~{fragments/layout :: head(#{pedidos.titulo})}"></head>
 
 <body>
+
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main class="container py-5">
+
         <div class="text-center mb-5">
-            <h2 class="fw-bold text-danger">Mis pedidos</h2>
-            <p class="text-muted">Consulta tus compras y revisa su estado.</p>
+
+            <h2 class="fw-bold text-danger"
+                th:text="#{pedidos.encabezado}">
+            </h2>
+
+            <p class="text-muted"
+               th:text="#{pedidos.descripcion}">
+            </p>
+
         </div>
 
-        <div class="card shadow-sm border-0">
+        <div th:if="${#lists.isEmpty(pedidos)}"
+             class="card shadow-sm border-0 text-center p-5">
+
+            <h3 class="fw-bold text-danger"
+                th:text="#{pedidos.vacio}">
+            </h3>
+
+            <p class="text-muted"
+               th:text="#{pedidos.vacio.descripcion}">
+            </p>
+
+        </div>
+
+        <div th:unless="${#lists.isEmpty(pedidos)}"
+             class="card shadow-sm border-0">
+
             <div class="card-body p-0">
+
                 <div class="table-responsive">
-                    <table class="table table-hover mb-0">
+
+                    <table class="table table-hover align-middle mb-0">
+
                         <thead class="table-light">
+
                             <tr>
-                                <th class="py-3 px-4">N.º de pedido</th>
-                                <th class="py-3">Fecha</th>
-                                <th class="py-3">Total</th>
-                                <th class="py-3">Estado</th>
-                                <th class="py-3 text-end px-4">Acción</th>
+
+                                <th class="py-3 px-4"
+                                    th:text="#{pedidos.numero}"></th>
+
+                                <th th:text="#{pedidos.fecha}"></th>
+
+                                <th th:text="#{pedidos.total}"></th>
+
+                                <th th:text="#{pedidos.estado}"></th>
+
+                                <th class="text-end px-4"
+                                    th:text="#{pedidos.accion}"></th>
+
                             </tr>
+
                         </thead>
+
                         <tbody>
-                            <tr>
-                                <td class="py-3 px-4 fw-bold">#0001</td>
-                                <td class="py-3">10/11/2026</td>
-                                <td class="py-3">S/ 121.00</td>
-                                <td class="py-3"><span class="badge bg-warning text-dark">Pendiente</span></td>
-                                <td class="py-3 text-end px-4"><a th:href="@{/confirmacion}" class="text-danger text-decoration-none fw-bold">Ver detalle</a></td>
+
+                            <tr th:each="pedido : ${pedidos}">
+
+                                <td class="py-3 px-4 fw-bold"
+                                    th:text="'#' + ${pedido.idPedido}">
+                                </td>
+
+                                <td th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}">
+                                </td>
+
+                                <td class="fw-bold"
+                                    th:text="'S/ ' + ${#numbers.formatDecimal(pedido.total, 1, 2)}">
+                                </td>
+
+                                <td th:switch="${pedido.estado}">
+
+                                    <span th:case="'Pagado'"
+                                          class="badge bg-success"
+                                          th:text="#{pedidos.pagado}">
+                                    </span>
+
+                                    <span th:case="'Pendiente'"
+                                          class="badge bg-warning text-dark"
+                                          th:text="#{pedidos.pendiente}">
+                                    </span>
+
+                                    <span th:case="'En preparación'"
+                                          class="badge bg-info text-dark"
+                                          th:text="#{pedidos.preparacion}">
+                                    </span>
+
+                                    <span th:case="'Enviado'"
+                                          class="badge bg-primary"
+                                          th:text="#{pedidos.enviado}">
+                                    </span>
+
+                                    <span th:case="'Entregado'"
+                                          class="badge bg-success"
+                                          th:text="#{pedidos.entregado}">
+                                    </span>
+
+                                    <span th:case="'Cancelado'"
+                                          class="badge bg-danger"
+                                          th:text="#{pedidos.cancelado}">
+                                    </span>
+
+                                    <span th:case="*"
+                                          class="badge bg-secondary"
+                                          th:text="${pedido.estado}">
+                                    </span>
+
+                                </td>
+
+                                <td class="text-end px-4">
+
+                                    <a th:href="@{/pedido/detalle/{id}(id=${pedido.idPedido})}"
+                                       class="btn btn-outline-danger btn-sm"
+                                       th:text="#{pedidos.detalle}">
+                                    </a>
+
+                                </td>
+
                             </tr>
-                            <tr>
-                                <td class="py-3 px-4 fw-bold">#0002</td>
-                                <td class="py-3">05/11/2026</td>
-                                <td class="py-3">S/ 85.00</td>
-                                <td class="py-3"><span class="badge bg-info text-dark">En preparación</span></td>
-                                <td class="py-3 text-end px-4"><a th:href="@{/confirmacion}" class="text-danger text-decoration-none fw-bold">Ver detalle</a></td>
-                            </tr>
-                            <tr>
-                                <td class="py-3 px-4 fw-bold">#0003</td>
-                                <td class="py-3">01/11/2026</td>
-                                <td class="py-3">S/ 32.00</td>
-                                <td class="py-3"><span class="badge bg-success">Entregado</span></td>
-                                <td class="py-3 text-end px-4"><a th:href="@{/confirmacion}" class="text-danger text-decoration-none fw-bold">Ver detalle</a></td>
-                            </tr>
+
                         </tbody>
+
                     </table>
+
                 </div>
+
             </div>
+
         </div>
 
         <div class="text-center mt-5">
-            <a th:href="@{/catalogo}" class="btn btn-danger px-5">Seguir comprando</a>
+
+            <a th:href="@{/catalogo}"
+               class="btn btn-danger px-5"
+               th:text="#{carrito.seguir}">
+            </a>
+
         </div>
+
     </main>
 
     <footer th:replace="~{fragments/layout :: footer}"></footer>
+
 </body>
+
 </html>

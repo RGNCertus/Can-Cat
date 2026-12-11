@@ -12,33 +12,119 @@ import pruebacancat.com.example.demo.repositories.ProductoRepository;
 public class DataInitializer {
 
     @Bean
-    public CommandLineRunner initData(ProductoRepository productoRepo, CategoriaRepository categoriaRepo) {
+    public CommandLineRunner initData(
+            ProductoRepository productoRepo,
+            CategoriaRepository categoriaRepo) {
+
         return args -> {
-            if (productoRepo.count() == 0) {
 
-                Categoria catAlimentos = new Categoria();
-                catAlimentos.setNombre("Alimentos");
-                catAlimentos.setDescripcion("Comida para perros y gatos");
-                categoriaRepo.save(catAlimentos);
+            Categoria alimentos = obtenerCategoria(
+                    categoriaRepo,
+                    "Alimentos",
+                    "Comida para perros y gatos");
 
-                Producto p1 = new Producto();
-                p1.setNombre("Alimento para perros");
-                p1.setPrecio(85.00);
-                p1.setStock(20);
-                p1.setImagenUrl("/img/producto1.jpg");
-                p1.setCategoria(catAlimentos);
-                productoRepo.save(p1);
+            Categoria juguetes = obtenerCategoria(
+                    categoriaRepo,
+                    "Juguetes",
+                    "Productos para el entretenimiento de mascotas");
 
-                Producto p2 = new Producto();
-                p2.setNombre("Juguete para gatos");
-                p2.setPrecio(18.00);
-                p2.setStock(15);
-                p2.setImagenUrl("/img/producto2.jpg");
-                p2.setCategoria(catAlimentos);
-                productoRepo.save(p2);
+            Categoria accesorios = obtenerCategoria(
+                    categoriaRepo,
+                    "Accesorios",
+                    "Accesorios para perros y gatos");
 
-                System.out.println("Categorías y Productos insertados correctamente.");
-            }
+            Categoria higiene = obtenerCategoria(
+                    categoriaRepo,
+                    "Cuidado e higiene",
+                    "Productos para el cuidado de mascotas");
+
+            registrarProducto(
+                    productoRepo,
+                    "Alimento para perros",
+                    85.00,
+                    20,
+                    "/img/producto1.jpg",
+                    alimentos);
+
+            registrarProducto(
+                    productoRepo,
+                    "Juguete para gatos",
+                    18.00,
+                    15,
+                    "/img/producto2.jpg",
+                    juguetes);
+
+            registrarProducto(
+                    productoRepo,
+                    "Arnés para perros",
+                    35.00,
+                    25,
+                    "/img/producto3.jpg",
+                    accesorios);
+
+            registrarProducto(
+                    productoRepo,
+                    "Alimento para gatos",
+                    45.00,
+                    30,
+                    "/img/producto4.jpg",
+                    alimentos);
+
+            registrarProducto(
+                    productoRepo,
+                    "Shampoo para mascotas",
+                    22.00,
+                    20,
+                    "/img/producto5.jpg",
+                    higiene);
+
+            registrarProducto(
+                    productoRepo,
+                    "Plato de acero inoxidable",
+                    25.00,
+                    25,
+                    "/img/producto6.jpg",
+                    accesorios);
+
+            System.out.println("Productos y categorias verificados correctamente.");
         };
+    }
+
+    private Categoria obtenerCategoria(
+            CategoriaRepository repository,
+            String nombre,
+            String descripcion) {
+
+        return repository.findFirstByNombreIgnoreCase(nombre)
+                .orElseGet(() -> {
+                    Categoria categoria = new Categoria();
+                    categoria.setNombre(nombre);
+                    categoria.setDescripcion(descripcion);
+                    return repository.save(categoria);
+                });
+    }
+
+    private void registrarProducto(
+            ProductoRepository repository,
+            String nombre,
+            Double precio,
+            Integer stock,
+            String imagenUrl,
+            Categoria categoria) {
+
+        Producto producto = repository
+                .findFirstByNombreIgnoreCase(nombre)
+                .orElseGet(Producto::new);
+
+        if (producto.getIdProducto() == null) {
+            producto.setNombre(nombre);
+            producto.setPrecio(precio);
+            producto.setStock(stock);
+        }
+
+        producto.setImagenUrl(imagenUrl);
+        producto.setCategoria(categoria);
+
+        repository.save(producto);
     }
 }

@@ -1,90 +1,221 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Can&Cat | Inicio')}"></head>
+<head th:replace="~{fragments/layout :: head(#{inicio.titulo})}"></head>
 
 <body>
 
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main>
+
         <section class="container py-5">
+
             <div class="row align-items-center bg-light p-4 rounded shadow-sm">
+
                 <div class="col-md-6 mb-4 mb-md-0">
-                    <p class="text-uppercase text-danger fw-bold mb-1">Todo para tus mascotas</p>
-                    <h1 class="display-5 fw-bold mb-3">El cuidado que merecen, en un solo lugar</h1>
-                    <p class="lead text-muted mb-4">
-                        Encuentra alimentos, juguetes, accesorios y productos de cuidado para tus perros y gatos.
+
+                    <p class="text-uppercase text-danger fw-bold mb-1"
+                       th:text="#{inicio.etiqueta}">
                     </p>
-                    <a th:href="@{/catalogo}" class="btn btn-danger btn-lg">Ver productos</a>
+
+                    <h1 class="display-5 fw-bold mb-3"
+                        th:text="#{inicio.encabezado}">
+                    </h1>
+
+                    <p class="lead text-muted mb-4"
+                       th:text="#{inicio.descripcion}">
+                    </p>
+
+                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                       class="btn btn-danger btn-lg"
+                       th:text="#{inicio.verproductos}">
+                    </a>
+
                 </div>
+
                 <div class="col-md-6 text-center">
-                    <img th:src="@{/img/banner.jpg}" alt="Productos para mascotas" class="img-fluid rounded shadow">
+
+                    <img th:src="@{/img/banner.jpg}"
+                         th:alt="#{inicio.banner}"
+                         class="img-fluid rounded shadow">
+
                 </div>
+
             </div>
+
         </section>
 
         <section class="container py-4">
+
             <div class="text-center mb-4">
-                <h2 class="fw-bold">Explora nuestras categorías</h2>
-                <p class="text-muted">Encuentra lo que tu mascota necesita.</p>
+
+                <h2 class="fw-bold"
+                    th:text="#{inicio.categorias}">
+                </h2>
+
+                <p class="text-muted"
+                   th:text="#{inicio.categorias.descripcion}">
+                </p>
+
             </div>
 
             <div class="row text-center">
+
                 <div class="col-6 col-md-3 mb-4">
-                    <a th:href="@{/catalogo}" class="text-decoration-none text-dark">
-                        <img th:src="@{/img/categoria1.jpg}" alt="Alimentos" class="img-fluid rounded-circle mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
-                        <h5>Alimentos</h5>
+
+                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                       class="text-decoration-none text-dark">
+
+                        <img th:src="@{/img/categoria1.jpg}"
+                             th:alt="#{catalogo.alimentos}"
+                             class="img-fluid rounded-circle mb-2 shadow-sm"
+                             style="width: 120px; height: 120px; object-fit: cover;">
+
+                        <h5 th:text="#{catalogo.alimentos}"></h5>
+
                     </a>
+
                 </div>
+
                 <div class="col-6 col-md-3 mb-4">
-                    <a th:href="@{/catalogo}" class="text-decoration-none text-dark">
-                        <img th:src="@{/img/categoria2.jpg}" alt="Juguetes" class="img-fluid rounded-circle mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
-                        <h5>Juguetes</h5>
+
+                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                       class="text-decoration-none text-dark">
+
+                        <img th:src="@{/img/categoria2.jpg}"
+                             th:alt="#{catalogo.juguetes}"
+                             class="img-fluid rounded-circle mb-2 shadow-sm"
+                             style="width: 120px; height: 120px; object-fit: cover;">
+
+                        <h5 th:text="#{catalogo.juguetes}"></h5>
+
                     </a>
+
                 </div>
+
                 <div class="col-6 col-md-3 mb-4">
-                    <a th:href="@{/catalogo}" class="text-decoration-none text-dark">
-                        <img th:src="@{/img/categoria3.jpg}" alt="Accesorios" class="img-fluid rounded-circle mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
-                        <h5>Accesorios</h5>
+
+                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                       class="text-decoration-none text-dark">
+
+                        <img th:src="@{/img/categoria3.jpg}"
+                             th:alt="#{catalogo.accesorios}"
+                             class="img-fluid rounded-circle mb-2 shadow-sm"
+                             style="width: 120px; height: 120px; object-fit: cover;">
+
+                        <h5 th:text="#{catalogo.accesorios}"></h5>
+
                     </a>
+
                 </div>
+
                 <div class="col-6 col-md-3 mb-4">
-                    <a th:href="@{/catalogo}" class="text-decoration-none text-dark">
-                        <img th:src="@{/img/categoria4.jpg}" alt="Cuidado e higiene" class="img-fluid rounded-circle mb-2 shadow-sm" style="width: 120px; height: 120px; object-fit: cover;">
-                        <h5>Cuidado e higiene</h5>
+
+                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                       class="text-decoration-none text-dark">
+
+                        <img th:src="@{/img/categoria4.jpg}"
+                             th:alt="#{catalogo.higiene}"
+                             class="img-fluid rounded-circle mb-2 shadow-sm"
+                             style="width: 120px; height: 120px; object-fit: cover;">
+
+                        <h5 th:text="#{catalogo.higiene}"></h5>
+
                     </a>
+
                 </div>
+
             </div>
+
         </section>
 
         <section class="container py-5">
+
             <div class="text-center mb-4">
-                <h2 class="fw-bold">Productos destacados</h2>
-                <p class="text-muted">Algunos productos que puedes encontrar en Can&Cat.</p>
+
+                <h2 class="fw-bold"
+                    th:text="#{inicio.destacados}">
+                </h2>
+
+                <p class="text-muted"
+                   th:text="#{inicio.destacados.descripcion}">
+                </p>
+
             </div>
 
             <div class="row">
-                <div class="col-md-4 mb-4" th:each="prod : ${productosDestacados}">
+
+                <div class="col-md-4 mb-4"
+                     th:each="prod : ${productosDestacados}">
+
                     <div class="card h-100 shadow-sm border-0">
-                        <img th:src="${prod.imagenUrl}" class="card-img-top" alt="Producto" style="height: 200px; object-fit: cover;">
+
+                        <img th:src="${prod.imagenUrl}"
+                             class="card-img-top"
+                             th:alt="${prod.nombre}"
+                             style="height: 200px; object-fit: cover;">
+
                         <div class="card-body text-center">
-                            <h5 class="card-title" th:text="${prod.nombre}">Nombre del Producto</h5>
-                            <p class="card-text text-danger fw-bold fs-5" th:text="'S/ ' + ${prod.precio}">S/ 0.00</p>
-                            <a th:href="@{/producto/detalle/{id}(id=${prod.idProducto})}" class="btn btn-outline-dark w-100">
-                                Ver producto
+
+                            <h5 class="card-title"
+                                th:switch="${prod.nombre}">
+
+                                <span th:case="'Alimento para perros'"
+                                      th:text="#{producto.1}"></span>
+
+                                <span th:case="'Juguete para gatos'"
+                                      th:text="#{producto.2}"></span>
+
+                                <span th:case="'Arnés para perros'"
+                                      th:text="#{producto.3}"></span>
+
+                                <span th:case="'Alimento para gatos'"
+                                      th:text="#{producto.4}"></span>
+
+                                <span th:case="'Shampoo para mascotas'"
+                                      th:text="#{producto.5}"></span>
+
+                                <span th:case="'Plato de acero inoxidable'"
+                                      th:text="#{producto.6}"></span>
+
+                                <span th:case="*"
+                                      th:text="${prod.nombre}"></span>
+
+                            </h5>
+
+                            <p class="card-text text-danger fw-bold fs-5"
+                               th:text="'S/ ' + ${#numbers.formatDecimal(prod.precio, 1, 2)}">
+                            </p>
+
+                            <a th:href="@{/producto/detalle/{id}(id=${prod.idProducto},lang=${#locale.language})}"
+                               class="btn btn-outline-dark w-100"
+                               th:text="#{catalogo.ver}">
                             </a>
+
                         </div>
+
                     </div>
+
                 </div>
+
             </div>
 
             <div class="text-center mt-4">
-                <a th:href="@{/catalogo}" class="btn btn-danger btn-lg px-5">Ver todo el catálogo</a>
+
+                <a th:href="@{/catalogo(lang=${#locale.language})}"
+                   class="btn btn-danger btn-lg px-5"
+                   th:text="#{inicio.vercatalogo}">
+                </a>
+
             </div>
+
         </section>
+
     </main>
+
     <footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
+
 </html>

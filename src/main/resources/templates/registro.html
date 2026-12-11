@@ -1,21 +1,52 @@
-
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Can&Cat | Registro')}"></head>
+<head th:replace="~{fragments/layout :: head(#{registro.titulo})}"></head>
 
 <body class="bg-light">
 
     <header class="bg-white shadow-sm py-3 mb-5">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a th:href="@{/}" class="logo">
-                <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat"
+
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+            <a th:href="@{/(lang=${#locale.language})}" class="logo">
+                <img th:src="@{/img/logo.png}" alt="Can&Cat"
                      style="height: 50px;">
             </a>
-            <a th:href="@{/}" class="text-decoration-none text-muted">
-                Volver al inicio
+
+            <a th:href="@{/(lang=${#locale.language})}"
+               class="text-decoration-none text-muted"
+               th:text="#{auth.volver}">
             </a>
+
+            <select class="form-select form-select-sm"
+                    style="width: 135px;"
+                    onchange="cambiarIdioma(this.value)">
+
+                <option value="es" th:selected="${#locale.language == 'es'}">
+                    Español
+                </option>
+
+                <option value="en" th:selected="${#locale.language == 'en'}">
+                    English
+                </option>
+
+                <option value="pt" th:selected="${#locale.language == 'pt'}">
+                    Português
+                </option>
+
+            </select>
+
+            <script>
+                function cambiarIdioma(idioma) {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("lang", idioma);
+                    window.location.assign(url.toString());
+                }
+            </script>
+
         </div>
+
     </header>
 
     <main class="container d-flex justify-content-center mb-5">
@@ -26,141 +57,170 @@
             <div class="card-body p-5">
 
                 <div class="text-center mb-4">
-                    <img th:src="@{/img/logo.png}" alt="Logo"
+
+                    <img th:src="@{/img/logo.png}" alt="Can&Cat"
                          style="height: 70px;" class="mb-3">
-                    <p class="text-muted">Únete a nuestra comunidad.</p>
+
+                    <p class="text-muted"
+                       th:text="#{registro.bienvenida}">
+                    </p>
+
                 </div>
 
-                <h3 class="fw-bold text-danger mb-2">
-                    Crear una cuenta
+                <h3 class="fw-bold text-danger mb-2"
+                    th:text="#{registro.encabezado}">
                 </h3>
 
-                <p class="text-muted small mb-4">
-                    Completa tus datos para registrarte.
+                <p class="text-muted small mb-4"
+                   th:text="#{registro.descripcion}">
                 </p>
 
-                <div class="alert alert-success">
-                    ¡Regístrate y recibe S/ 100.00 de saldo simulado!
+                <div class="alert alert-success"
+                     th:text="#{registro.bono}">
                 </div>
 
-                <div th:if="${error}"
+                <div th:if="${error != null}"
                      th:text="${error}"
                      class="alert alert-danger">
                 </div>
 
-                <form th:action="@{/registro}" method="post">
+                <form th:action="@{/registro(lang=${#locale.language})}" method="post">
 
                     <div class="row mb-3">
 
                         <div class="col-md-6">
+
                             <label for="nombres"
-                                   class="form-label fw-bold small">
-                                Nombres
+                                   class="form-label fw-bold small"
+                                   th:text="#{registro.nombres}">
                             </label>
+
                             <input type="text"
                                    class="form-control"
                                    id="nombres"
                                    name="nombres"
                                    maxlength="100"
-                                   placeholder="Tus nombres"
+                                   th:placeholder="#{registro.nombres.placeholder}"
                                    required>
+
                         </div>
 
                         <div class="col-md-6 mt-3 mt-md-0">
+
                             <label for="apellidos"
-                                   class="form-label fw-bold small">
-                                Apellidos
+                                   class="form-label fw-bold small"
+                                   th:text="#{registro.apellidos}">
                             </label>
+
                             <input type="text"
                                    class="form-control"
                                    id="apellidos"
                                    name="apellidos"
                                    maxlength="100"
-                                   placeholder="Tus apellidos"
+                                   th:placeholder="#{registro.apellidos.placeholder}"
                                    required>
+
                         </div>
 
                     </div>
 
                     <div class="mb-3">
+
                         <label for="dni"
-                               class="form-label fw-bold small">
-                            DNI
+                               class="form-label fw-bold small"
+                               th:text="#{registro.dni}">
                         </label>
+
                         <input type="text"
                                class="form-control"
                                id="dni"
                                name="dni"
-                               placeholder="Ingresa tu DNI"
+                               th:placeholder="#{registro.dni.placeholder}"
                                maxlength="8"
                                pattern="[0-9]{8}"
                                required>
+
                     </div>
 
                     <div class="mb-3">
+
                         <label for="correo"
-                               class="form-label fw-bold small">
-                            Correo electrónico
+                               class="form-label fw-bold small"
+                               th:text="#{auth.correo}">
                         </label>
+
                         <input type="email"
                                class="form-control"
                                id="correo"
                                name="correo"
                                maxlength="150"
-                               placeholder="ejemplo@correo.com"
+                               th:placeholder="#{auth.correo.placeholder}"
                                required>
+
                     </div>
 
                     <div class="mb-3">
+
                         <label for="contrasena"
-                               class="form-label fw-bold small">
-                            Contraseña
+                               class="form-label fw-bold small"
+                               th:text="#{auth.contrasena}">
                         </label>
+
                         <input type="password"
                                class="form-control"
                                id="contrasena"
                                name="contrasena"
                                minlength="8"
-                               placeholder="Crea una contraseña"
+                               th:placeholder="#{registro.contrasena.placeholder}"
                                required>
+
                     </div>
 
                     <div class="mb-4">
+
                         <label for="confirmar"
-                               class="form-label fw-bold small">
-                            Confirmar contraseña
+                               class="form-label fw-bold small"
+                               th:text="#{registro.confirmar}">
                         </label>
+
                         <input type="password"
                                class="form-control"
                                id="confirmar"
                                name="confirmar"
                                minlength="8"
-                               placeholder="Repite tu contraseña"
+                               th:placeholder="#{registro.confirmar.placeholder}"
                                required>
+
                     </div>
 
                     <button type="submit"
-                            class="btn btn-danger w-100 py-2">
-                        Crear cuenta
+                            class="btn btn-danger w-100 py-2"
+                            th:text="#{registro.crear}">
                     </button>
 
                 </form>
 
                 <p class="text-center text-muted small mt-4 mb-0">
-                    ¿Ya tienes una cuenta?
-                    <a th:href="@{/login}"
-                       class="text-danger text-decoration-none fw-bold">
-                        Inicia sesión
+
+                    <span th:text="#{registro.conCuenta}"></span>
+
+                    <a th:href="@{/login(lang=${#locale.language})}"
+                       class="text-danger text-decoration-none fw-bold"
+                       th:text="#{registro.iniciar}">
                     </a>
+
                 </p>
 
             </div>
+
         </div>
+
     </main>
 
     <footer class="text-center text-muted py-4 small">
-        <p>© 2026 Can&Cat. Todos los derechos reservados.</p>
+        <p th:text="#{footer.derechos}"></p>
     </footer>
 
 </body>
+
 </html>

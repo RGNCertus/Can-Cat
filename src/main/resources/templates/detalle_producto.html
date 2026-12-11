@@ -1,8 +1,7 @@
-
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Can&Cat | Detalle del Producto')}"></head>
+<head th:replace="~{fragments/layout :: head(#{detalle.titulo})}"></head>
 
 <body>
 
@@ -11,8 +10,8 @@
     <main class="container py-5">
 
         <div class="mb-4">
-            <a th:href="@{/catalogo}" class="btn btn-outline-secondary">
-                ← Volver al catálogo
+            <a th:href="@{/catalogo(lang=${#locale.language})}">
+                ← <span th:text="#{detalle.volver}"></span>
             </a>
         </div>
 
@@ -23,7 +22,7 @@
 
                 <img th:src="${producto.imagenUrl}"
                      class="img-fluid rounded"
-                     alt="Producto"
+                     th:alt="${producto.nombre}"
                      style="max-height: 400px; object-fit: cover; width: 100%;">
 
             </div>
@@ -31,46 +30,84 @@
             <div class="col-md-6">
 
                 <p class="text-muted text-uppercase fw-bold mb-1"
-                   th:text="${producto.categoria.nombre}">
-                    Categoría
+                   th:switch="${producto.categoria.nombre}">
+
+                    <span th:case="'Alimentos'"
+                          th:text="#{catalogo.alimentos}"></span>
+
+                    <span th:case="'Juguetes'"
+                          th:text="#{catalogo.juguetes}"></span>
+
+                    <span th:case="'Accesorios'"
+                          th:text="#{catalogo.accesorios}"></span>
+
+                    <span th:case="'Cuidado e higiene'"
+                          th:text="#{catalogo.higiene}"></span>
+
+                    <span th:case="*"
+                          th:text="${producto.categoria.nombre}"></span>
+
                 </p>
 
                 <h1 class="fw-bold text-danger mb-3"
-                    th:text="${producto.nombre}">
-                    Nombre del producto
+                    th:switch="${producto.nombre}">
+
+                    <span th:case="'Alimento para perros'"
+                          th:text="#{producto.1}"></span>
+
+                    <span th:case="'Juguete para gatos'"
+                          th:text="#{producto.2}"></span>
+
+                    <span th:case="'Arnés para perros'"
+                          th:text="#{producto.3}"></span>
+
+                    <span th:case="'Alimento para gatos'"
+                          th:text="#{producto.4}"></span>
+
+                    <span th:case="'Shampoo para mascotas'"
+                          th:text="#{producto.5}"></span>
+
+                    <span th:case="'Plato de acero inoxidable'"
+                          th:text="#{producto.6}"></span>
+
+                    <span th:case="*"
+                          th:text="${producto.nombre}"></span>
+
                 </h1>
 
                 <h3 class="text-danger mb-4"
                     th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">
-                    S/ 0.00
                 </h3>
 
                 <p class="lead">
 
-                    <strong>Disponibilidad:</strong>
+                    <strong th:text="#{detalle.disponibilidad}"></strong>
 
                     <span th:if="${producto.stock > 0}"
                           class="text-success fw-bold">
 
-                        Producto disponible
-                        (<span th:text="${producto.stock}">0</span> unidades)
+                        <span th:text="#{detalle.disponible}"></span>
+
+                        (<span th:text="${producto.stock}"></span>
+                        <span th:text="#{detalle.unidades}"></span>)
 
                     </span>
 
                     <span th:if="${producto.stock == 0}"
-                          class="text-danger fw-bold">
-                        Agotado
+                          class="text-danger fw-bold"
+                          th:text="#{catalogo.agotado}">
                     </span>
 
                 </p>
 
                 <hr>
 
-                <h5 class="fw-bold mt-4">Descripción</h5>
+                <h5 class="fw-bold mt-4"
+                    th:text="#{detalle.descripcion}">
+                </h5>
 
-                <p class="text-muted">
-                    Este es un excelente producto para el cuidado
-                    de tu mascota. Calidad garantizada por Can&Cat.
+                <p class="text-muted"
+                   th:text="#{detalle.texto}">
                 </p>
 
                 <form th:action="@{/carrito/agregar}" method="post">
@@ -79,7 +116,9 @@
                            name="idProducto"
                            th:value="${producto.idProducto}">
 
-                    <h5 class="fw-bold mt-4">Cantidad</h5>
+                    <h5 class="fw-bold mt-4"
+                        th:text="#{detalle.cantidad}">
+                    </h5>
 
                     <input type="number"
                            name="cantidad"
@@ -93,10 +132,8 @@
 
                     <button type="submit"
                             class="btn btn-danger btn-lg w-100"
-                            th:disabled="${producto.stock == 0}">
-
-                        Agregar al carrito
-
+                            th:disabled="${producto.stock == 0}"
+                            th:text="#{detalle.agregar}">
                     </button>
 
                 </form>
@@ -108,12 +145,15 @@
         <div class="text-center py-5"
              th:if="${producto == null}">
 
-            <h2 class="text-danger">Producto no encontrado</h2>
+            <h2 class="text-danger"
+                th:text="#{detalle.noencontrado}">
+            </h2>
 
-            <p>El producto que buscas no existe o fue eliminado.</p>
+            <p th:text="#{detalle.error}"></p>
 
-            <a th:href="@{/catalogo}" class="btn btn-primary mt-3">
-                Volver al catálogo
+            <a th:href="@{/catalogo(lang=${#locale.language})}"
+               class="btn btn-primary mt-3"
+               th:text="#{detalle.volver}">
             </a>
 
         </div>
@@ -123,5 +163,4 @@
     <footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
-
 </html>

@@ -1,61 +1,100 @@
-
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Can&Cat | Iniciar sesión')}"></head>
+<head th:replace="~{fragments/layout :: head(#{login.titulo})}"></head>
 
 <body class="bg-light">
 
     <header class="bg-white shadow-sm py-3 mb-5">
-        <div class="container d-flex justify-content-between align-items-center">
-            <a th:href="@{/}" class="logo">
-                <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat" style="height: 50px;">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+            <a th:href="@{/(lang=${#locale.language})}" class="logo">
+                <img th:src="@{/img/logo.png}" alt="Can&Cat" style="height: 50px;">
             </a>
-            <a th:href="@{/}" class="text-decoration-none text-muted">
-                Volver al inicio
+
+            <a th:href="@{/(lang=${#locale.language})}"
+               class="text-decoration-none text-muted"
+               th:text="#{auth.volver}">
             </a>
+
+            <select class="form-select form-select-sm"
+                    style="width: 135px;"
+                    onchange="cambiarIdioma(this.value)">
+
+                <option value="es" th:selected="${#locale.language == 'es'}">
+                    Español
+                </option>
+
+                <option value="en" th:selected="${#locale.language == 'en'}">
+                    English
+                </option>
+
+                <option value="pt" th:selected="${#locale.language == 'pt'}">
+                    Português
+                </option>
+
+            </select>
+
+            <script>
+                function cambiarIdioma(idioma) {
+                    const url = new URL(window.location.href);
+                    url.searchParams.set("lang", idioma);
+                    window.location.assign(url.toString());
+                }
+            </script>
+
         </div>
     </header>
 
-    <main class="container d-flex justify-content-center align-items-center" style="min-height: 70vh;">
+    <main class="container d-flex justify-content-center align-items-center"
+          style="min-height: 70vh;">
 
-        <div class="card shadow border-0" style="max-width: 450px; width: 100%;">
+        <div class="card shadow border-0"
+             style="max-width: 450px; width: 100%;">
 
             <div class="card-body p-5">
 
                 <div class="text-center mb-4">
-                    <img th:src="@{/img/logo.png}" alt="Logo" style="height: 70px;" class="mb-3">
-                    <p class="text-muted">¡Qué bueno tenerte de vuelta!</p>
+                    <img th:src="@{/img/logo.png}" alt="Can&Cat"
+                         style="height: 70px;" class="mb-3">
+
+                    <p class="text-muted"
+                       th:text="#{login.bienvenida}">
+                    </p>
                 </div>
 
-                <h3 class="fw-bold text-danger mb-2">
-                    Iniciar sesión
+                <h3 class="fw-bold text-danger mb-2"
+                    th:text="#{nav.login}">
                 </h3>
 
-                <p class="text-muted small mb-4">
-                    Ingresa tus datos para acceder a tu cuenta.
+                <p class="text-muted small mb-4"
+                   th:text="#{login.descripcion}">
                 </p>
 
-                <div th:if="${param.registroExitoso != null}" class="alert alert-success">
-                    Cuenta creada correctamente. Ya puedes iniciar sesión.
+                <div th:if="${param.registroExitoso != null}"
+                     class="alert alert-success"
+                     th:text="#{login.exito}">
                 </div>
 
-                <div th:if="${error != null}" th:text="${error}" class="alert alert-danger">
+                <div th:if="${error != null}"
+                     th:text="${error}"
+                     class="alert alert-danger">
                 </div>
 
-                <form th:action="@{/login}" method="post">
+                <form th:action="@{/login(lang=${#locale.language})}" method="post">
 
                     <div class="mb-3">
 
-                        <label for="correo" class="form-label fw-bold small">
-                            Correo electrónico
+                        <label for="correo"
+                               class="form-label fw-bold small"
+                               th:text="#{auth.correo}">
                         </label>
 
                         <input type="email"
                                class="form-control"
                                id="correo"
                                name="correo"
-                               placeholder="ejemplo@correo.com"
+                               th:placeholder="#{auth.correo.placeholder}"
                                autocomplete="email"
                                required>
 
@@ -63,32 +102,35 @@
 
                     <div class="mb-4">
 
-                        <label for="contrasena" class="form-label fw-bold small">
-                            Contraseña
+                        <label for="contrasena"
+                               class="form-label fw-bold small"
+                               th:text="#{auth.contrasena}">
                         </label>
 
                         <input type="password"
                                class="form-control"
                                id="contrasena"
                                name="contrasena"
-                               placeholder="Ingresa tu contraseña"
+                               th:placeholder="#{login.contrasena.placeholder}"
                                autocomplete="current-password"
                                required>
 
                     </div>
 
-                    <button type="submit" class="btn btn-danger w-100 py-2">
-                        Iniciar sesión
+                    <button type="submit"
+                            class="btn btn-danger w-100 py-2"
+                            th:text="#{nav.login}">
                     </button>
 
                 </form>
 
                 <p class="text-center text-muted small mt-4 mb-0">
 
-                    ¿Todavía no tienes una cuenta?
+                    <span th:text="#{login.sinCuenta}"></span>
 
-                    <a th:href="@{/registro}" class="text-danger text-decoration-none fw-bold">
-                        Regístrate aquí
+                    <a th:href="@{/registro(lang=${#locale.language})}"
+                       class="text-danger text-decoration-none fw-bold"
+                       th:text="#{login.registrate}">
                     </a>
 
                 </p>
@@ -100,7 +142,7 @@
     </main>
 
     <footer class="text-center text-muted py-4 small">
-        <p>© 2026 Can&Cat. Todos los derechos reservados.</p>
+        <p th:text="#{footer.derechos}"></p>
     </footer>
 
 </body>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head(#{pedidos.detalle.titulo})}"></head>
+
+<body>
+
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="container py-5">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold text-danger"
+                th:text="#{pedidos.detalle.titulo}">
+            </h2>
+
+            <h4 th:text="'#' + ${pedido.idPedido}"></h4>
+
+        </div>
+
+        <div class="row">
+
+            <div class="col-lg-8 mb-4">
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-body p-4">
+
+                        <div class="table-responsive">
+
+                            <table class="table align-middle">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th th:text="#{pedidos.producto}"></th>
+
+                                        <th th:text="#{pedidos.cantidad}"></th>
+
+                                        <th th:text="#{pedidos.precio}"></th>
+
+                                        <th th:text="#{pedidos.subtotal}"></th>
+
+                                    </tr>
+
+                                </thead>
+
+                                <tbody>
+
+                                    <tr th:each="detalle : ${detalles}">
+
+                                        <td>
+
+                                            <div class="d-flex align-items-center gap-3">
+
+                                                <img th:src="${detalle.producto.imagenUrl}"
+                                                     th:alt="${detalle.producto.nombre}"
+                                                     class="rounded"
+                                                     style="width: 75px; height: 75px; object-fit: contain;">
+
+                                                <div th:switch="${detalle.producto.nombre}">
+
+                                                    <span th:case="'Alimento para perros'"
+                                                          th:text="#{producto.1}"></span>
+
+                                                    <span th:case="'Juguete para gatos'"
+                                                          th:text="#{producto.2}"></span>
+
+                                                    <span th:case="'Arnés para perros'"
+                                                          th:text="#{producto.3}"></span>
+
+                                                    <span th:case="'Alimento para gatos'"
+                                                          th:text="#{producto.4}"></span>
+
+                                                    <span th:case="'Shampoo para mascotas'"
+                                                          th:text="#{producto.5}"></span>
+
+                                                    <span th:case="'Plato de acero inoxidable'"
+                                                          th:text="#{producto.6}"></span>
+
+                                                    <span th:case="*"
+                                                          th:text="${detalle.producto.nombre}"></span>
+
+                                                </div>
+
+                                            </div>
+
+                                        </td>
+
+                                        <td th:text="${detalle.cantidad}"></td>
+
+                                        <td th:text="'S/ ' + ${#numbers.formatDecimal(detalle.precio, 1, 2)}">
+                                        </td>
+
+                                        <td class="fw-bold"
+                                            th:text="'S/ ' + ${#numbers.formatDecimal(detalle.precio * detalle.cantidad, 1, 2)}">
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="card shadow-sm border-0 mt-4">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold text-danger mb-3"
+                            th:text="#{pedidos.direccion}">
+                        </h4>
+
+                        <p th:text="${pedido.direccion.direccion}"></p>
+
+                        <p>
+
+                            <strong th:text="#{pedidos.distrito} + ':'"></strong>
+
+                            <span th:text="${pedido.direccion.distrito}"></span>
+
+                        </p>
+
+                        <p>
+
+                            <strong th:text="#{pedidos.referencia} + ':'"></strong>
+
+                            <span th:text="${pedido.direccion.referencia}"></span>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="card shadow-sm border-0">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold text-danger mb-4"
+                            th:text="#{carrito.resumen}">
+                        </h4>
+
+                        <p>
+
+                            <strong th:text="#{pedidos.fecha} + ':'"></strong>
+
+                            <span th:text="${#temporals.format(pedido.fecha, 'dd/MM/yyyy HH:mm')}"></span>
+
+                        </p>
+
+                        <div class="mb-3">
+
+                            <strong th:text="#{pedidos.estado} + ':'"></strong>
+
+                            <span th:switch="${pedido.estado}">
+
+                                <span th:case="'Pagado'"
+                                      class="badge bg-success"
+                                      th:text="#{pedidos.pagado}"></span>
+
+                                <span th:case="'Pendiente'"
+                                      class="badge bg-warning text-dark"
+                                      th:text="#{pedidos.pendiente}"></span>
+
+                                <span th:case="'En preparación'"
+                                      class="badge bg-info text-dark"
+                                      th:text="#{pedidos.preparacion}"></span>
+
+                                <span th:case="'Enviado'"
+                                      class="badge bg-primary"
+                                      th:text="#{pedidos.enviado}"></span>
+
+                                <span th:case="'Entregado'"
+                                      class="badge bg-success"
+                                      th:text="#{pedidos.entregado}"></span>
+
+                                <span th:case="'Cancelado'"
+                                      class="badge bg-danger"
+                                      th:text="#{pedidos.cancelado}"></span>
+
+                                <span th:case="*"
+                                      class="badge bg-secondary"
+                                      th:text="${pedido.estado}"></span>
+
+                            </span>
+
+                        </div>
+
+                        <hr>
+
+                        <div class="d-flex justify-content-between">
+
+                            <h5 th:text="#{pedidos.total}"></h5>
+
+                            <h4 class="fw-bold text-danger"
+                                th:text="'S/ ' + ${#numbers.formatDecimal(pedido.total, 1, 2)}">
+                            </h4>
+
+                        </div>
+
+                        <a th:href="@{/mis_pedidos}"
+                           class="btn btn-danger w-100 mt-4"
+                           th:text="#{pedidos.volver}">
+                        </a>
+
+                        <a th:href="@{/catalogo}"
+                           class="btn btn-outline-secondary w-100 mt-3"
+                           th:text="#{carrito.seguir}">
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
+
+</body>
+
+</html>

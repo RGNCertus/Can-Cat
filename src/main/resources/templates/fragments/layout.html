@@ -1,35 +1,99 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" th:lang="${#locale.language}" xmlns:th="http://www.thymeleaf.org">
 <head th:fragment="head(titulo)">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[[${titulo}]]</title>   
+    <title>[[${titulo}]]</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
-<body>    
-    <header class="encabezado d-flex align-items-center justify-content-between px-4 py-2 bg-white shadow-sm">
+<body>
+
+    <header class="encabezado d-flex flex-wrap align-items-center justify-content-between px-4 py-2 bg-white shadow-sm">
+
         <a th:href="@{/}" class="logo">
-            <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat" style="height: 60px;">
+            <img th:src="@{/img/logo.png}" alt="Can&Cat" style="height: 60px;">
         </a>
 
-        <nav class="navegacion d-flex gap-4">
-            <a th:href="@{/}" class="text-decoration-none text-secondary">Inicio</a>
-            <a th:href="@{/catalogo}" class="text-decoration-none text-secondary">Productos</a>
-            <a th:href="@{/mis_pedidos}" class="text-decoration-none text-secondary">Mis pedidos</a>
+        <nav class="navegacion d-flex flex-wrap gap-4">
+
+            <a th:href="@{/(lang=${#locale.language})}"
+               class="text-decoration-none text-secondary"
+               th:text="#{nav.inicio}">Inicio</a>
+
+            <a th:href="@{/catalogo(lang=${#locale.language})}"
+               class="text-decoration-none text-secondary"
+               th:text="#{nav.productos}">Productos</a>
+
+            <a th:href="@{/mis_pedidos(lang=${#locale.language})}"
+               class="text-decoration-none text-secondary"
+               th:text="#{nav.pedidos}">Mis pedidos</a>
+
         </nav>
 
-        <div class="acciones d-flex align-items-center gap-3">
-            <a th:href="@{/login}" class="text-decoration-none text-secondary">Iniciar sesión</a>
-            <a th:href="@{/registro}" class="btn btn-danger btn-sm">Registrarse</a>
-            <a th:href="@{/carrito}" class="text-decoration-none text-danger fw-bold">Carrito</a>
+        <div class="acciones d-flex flex-wrap align-items-center gap-3">
+
+            <a th:href="@{/login(lang=${#locale.language})}"
+               class="text-decoration-none text-secondary"
+               th:text="#{nav.login}">Iniciar sesión</a>
+
+            <a th:href="@{/registro(lang=${#locale.language})}"
+               class="btn btn-danger btn-sm"
+               th:text="#{nav.registro}">Registrarse</a>
+
+            <a th:href="@{/carrito(lang=${#locale.language})}"
+               class="text-decoration-none text-danger fw-bold"
+               th:text="#{nav.carrito}">Carrito</a>
+
+            <select id="selectorIdioma"
+        class="form-select form-select-sm"
+        style="width: 135px;"
+        onchange="cambiarIdioma(this.value)">
+
+    <option value="es"
+            th:selected="${#locale.language == 'es'}">
+        Español
+    </option>
+
+    <option value="en"
+            th:selected="${#locale.language == 'en'}">
+        English
+    </option>
+
+    <option value="pt"
+            th:selected="${#locale.language == 'pt'}">
+        Português
+    </option>
+
+</select>
+
+<script>
+    function cambiarIdioma(idioma) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", idioma);
+        window.location.assign(url.toString());
+    }
+</script>
+
         </div>
+
     </header>
 
-    <footer class="pie text-center py-4 mt-5" style="background-color: #9E1B1B; color: white;">
+    <footer class="pie text-center py-4 mt-5"
+            style="background-color: #9E1B1B; color: white;">
+
         <h2>Can&Cat</h2>
-        <p>Todo lo que tus mascotas necesitan, en un solo lugar.</p>
-        <p class="copyright mb-0" style="color: #d8dfd9;">© 2026 Can&Cat. Todos los derechos reservados.</p>
+
+        <p th:text="#{footer.descripcion}">
+            Todo lo que tus mascotas necesitan, en un solo lugar.
+        </p>
+
+        <p class="copyright mb-0"
+           style="color: #d8dfd9;"
+           th:text="#{footer.derechos}">
+            © 2026 Can&Cat. Todos los derechos reservados.
+        </p>
+
     </footer>
 
 </body>

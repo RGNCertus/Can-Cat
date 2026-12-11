@@ -1,4 +1,3 @@
-
 package pruebacancat.com.example.demo.controller;
 
 import java.util.List;
@@ -15,8 +14,12 @@ import org.springframework.web.server.ResponseStatusException;
 
 import pruebacancat.com.example.demo.entities.Cliente;
 import pruebacancat.com.example.demo.entities.Producto;
+import pruebacancat.com.example.demo.entities.Pedido;
+
 import pruebacancat.com.example.demo.services.ClienteService;
 import pruebacancat.com.example.demo.services.ProductoService;
+import pruebacancat.com.example.demo.services.PedidoService;
+import pruebacancat.com.example.demo.services.DetallePedidoService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -26,6 +29,8 @@ public class NavegacionController {
 
     private final ProductoService productoService;
     private final ClienteService clienteService;
+    private final PedidoService pedidoService;
+    private final DetallePedidoService detallePedidoService;
 
     @GetMapping("/catalogo")
     public String catalogo(
@@ -61,8 +66,47 @@ public class NavegacionController {
     }
 
     @GetMapping("/mis_pedidos")
-    public String misPedidos() {
+    public String misPedidos(HttpSession session, Model model) {
+
+        Cliente cliente = (Cliente)
+                session.getAttribute("clienteLogueado");
+
+        if (cliente == null) {
+            return "redirect:/login";
+        }
+
+        List<Pedido> pedidos = pedidoService.obtenerPedidosCliente(
+                cliente.getIdCliente());
+
+        model.addAttribute("pedidos", pedidos);
+
         return "mis_pedidos";
+    }
+
+    @GetMapping("/pedido/detalle/{id}")
+    public String detallePedido(
+            @PathVariable("id") Integer id,
+            HttpSession session,
+            Model model) {
+
+        Cliente cliente = (Cliente)
+                session.getAttribute("clienteLogueado");
+
+        if (cliente == null) {
+            return "redirect:/login";
+        }
+
+        Pedido pedido = pedidoService.obtenerPedidoCliente(
+                id, cliente.getIdCliente())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND));
+
+        model.addAttribute("pedido", pedido);
+
+        model.addAttribute("detalles",
+                detallePedidoService.obtenerDetallesPedido(id));
+
+        return "detalle_pedido";
     }
 
     @GetMapping("/perfil")
@@ -105,9 +149,12 @@ public class NavegacionController {
             model.addAttribute("producto", producto);
 
             return "detalle_producto";
+
         } else {
 
-            throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Producto no encontrado");
         }
     }
 }
