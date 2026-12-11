@@ -1,75 +1,278 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 
 <head th:replace="~{fragments/layout :: head('Can&Cat | Carrito')}"></head>
 
 <body>
+
     <header th:replace="~{fragments/layout :: header}"></header>
 
     <main class="container py-5">
+
         <div class="text-center mb-5">
-            <h2 class="fw-bold text-danger">Mi carrito de compras</h2>
-            <p class="text-muted">Revisa los productos antes de continuar.</p>
+
+            <h2 class="fw-bold text-danger">
+                Mi carrito de compras
+            </h2>
+
+            <p class="text-muted">
+                Revisa los productos antes de continuar.
+            </p>
+
         </div>
 
-        <div class="row">
+        <div th:if="${mensaje != null}"
+             th:text="${mensaje}"
+             class="alert alert-success">
+        </div>
+
+        <div th:if="${error != null}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <div th:if="${#lists.isEmpty(carrito)}"
+             class="card shadow-sm border-0 text-center p-5">
+
+            <h3 class="fw-bold text-danger">
+                Tu carrito está vacío
+            </h3>
+
+            <p class="text-muted">
+                Agrega productos para comenzar tu compra.
+            </p>
+
+            <div>
+
+                <a th:href="@{/catalogo}"
+                   class="btn btn-danger">
+
+                    Ver productos
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="row"
+             th:unless="${#lists.isEmpty(carrito)}">
+
             <div class="col-lg-8 mb-4">
-                <div class="card shadow-sm border-0 mb-3">
-                    <div class="card-body d-flex align-items-center">
-                        <img src="img/producto1.jpg" alt="Alimento para perros" class="rounded me-3" style="width: 100px; height: 100px; object-fit: cover;">
+
+                <div class="card shadow-sm border-0 mb-3"
+                     th:each="item : ${carrito}">
+
+                    <div class="card-body d-flex align-items-center flex-wrap gap-3">
+
+                        <img th:src="${item.imagenUrl}"
+                             th:alt="${item.nombre}"
+                             class="rounded"
+                             style="width: 100px; height: 100px; object-fit: cover;">
+
                         <div class="flex-grow-1">
-                            <h5 class="fw-bold mb-1">Alimento para perros</h5>
-                            <p class="text-danger fw-bold mb-2">S/ 85.00</p>
-                            <div class="d-flex align-items-center">
-                                <label class="me-2 text-muted small">Cantidad:</label>
-                                <input type="number" class="form-control form-control-sm" value="1" min="1" style="width: 70px;">
-                            </div>
+
+                            <h5 class="fw-bold mb-1"
+                                th:text="${item.nombre}">
+                                Producto
+                            </h5>
+
+                            <p class="text-danger fw-bold mb-2"
+                               th:text="'S/ ' + ${#numbers.formatDecimal(item.precio, 1, 2)}">
+                                S/ 0.00
+                            </p>
+
+                            <form th:action="@{/carrito/actualizar}"
+                                  method="post"
+                                  class="d-flex align-items-center flex-wrap gap-2">
+
+                                <input type="hidden"
+                                       name="idProducto"
+                                       th:value="${item.idProducto}">
+
+                                <label class="text-muted small">
+                                    Cantidad:
+                                </label>
+
+                                <input type="number"
+                                       name="cantidad"
+                                       th:value="${item.cantidad}"
+                                       min="1"
+                                       th:max="${item.stock}"
+                                       class="form-control form-control-sm"
+                                       style="width: 75px;"
+                                       required>
+
+                                <button type="submit"
+                                        class="btn btn-outline-secondary btn-sm">
+
+                                    Actualizar
+
+                                </button>
+
+                            </form>
+
+                            <p class="text-muted small mt-2 mb-0">
+
+                                Stock disponible:
+
+                                <span th:text="${item.stock}">0</span>
+
+                            </p>
+
                         </div>
-                        <button class="btn btn-outline-danger btn-sm ms-3">Eliminar</button>
+
+                        <div class="text-end">
+
+                            <p class="fw-bold mb-3"
+                               th:text="'S/ ' + ${#numbers.formatDecimal(item.subtotal, 1, 2)}">
+
+                                S/ 0.00
+
+                            </p>
+
+                            <form th:action="@{/carrito/eliminar}"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="idProducto"
+                                       th:value="${item.idProducto}">
+
+                                <button type="submit"
+                                        class="btn btn-outline-danger btn-sm">
+
+                                    Eliminar
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
                     </div>
+
                 </div>
 
-                <div class="card shadow-sm border-0 mb-3">
-                    <div class="card-body d-flex align-items-center">
-                        <img src="img/producto2.jpg" alt="Juguete para gatos" class="rounded me-3" style="width: 100px; height: 100px; object-fit: cover;">
-                        <div class="flex-grow-1">
-                            <h5 class="fw-bold mb-1">Juguete para gatos</h5>
-                            <p class="text-danger fw-bold mb-2">S/ 18.00</p>
-                            <div class="d-flex align-items-center">
-                                <label class="me-2 text-muted small">Cantidad:</label>
-                                <input type="number" class="form-control form-control-sm" value="2" min="1" style="width: 70px;">
-                            </div>
-                        </div>
-                        <button class="btn btn-outline-danger btn-sm ms-3">Eliminar</button>
-                    </div>
-                </div>
+                <form th:action="@{/carrito/vaciar}" method="post">
+
+                    <button type="submit"
+                            class="btn btn-outline-danger">
+
+                        Vaciar carrito
+
+                    </button>
+
+                </form>
+
             </div>
 
             <div class="col-lg-4">
+
                 <div class="card shadow-sm border-0">
+
                     <div class="card-body p-4">
-                        <h4 class="fw-bold text-danger mb-4">Resumen de compra</h4>
+
+                        <h4 class="fw-bold text-danger mb-4">
+                            Resumen de compra
+                        </h4>
+
+                        <div class="alert alert-success">
+
+                            <p class="mb-1">Saldo disponible</p>
+
+                            <h4 class="fw-bold mb-0"
+                                th:text="'S/ ' + ${#numbers.formatDecimal(cliente.saldo, 1, 2)}">
+
+                                S/ 100.00
+
+                            </h4>
+
+                        </div>
+
                         <div class="d-flex justify-content-between mb-2">
+
                             <span class="text-muted">Subtotal</span>
-                            <span>S/ 121.00</span>
+
+                            <span th:text="'S/ ' + ${#numbers.formatDecimal(total, 1, 2)}">
+                                S/ 0.00
+                            </span>
+
                         </div>
+
                         <div class="d-flex justify-content-between mb-3">
+
                             <span class="text-muted">Envío</span>
-                            <span>Por coordinar</span>
+
+                            <span>Gratis</span>
+
                         </div>
+
                         <hr>
+
                         <div class="d-flex justify-content-between fw-bold fs-5 mb-4">
+
                             <span>Total</span>
-                            <span class="text-danger">S/ 121.00</span>
+
+                            <span class="text-danger"
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(total, 1, 2)}">
+
+                                S/ 0.00
+
+                            </span>
+
                         </div>
-                        <a th:href="@{/direccion}" class="btn btn-danger w-100 mb-3">Continuar compra</a>
-                        <a th:href="@{/catalogo}" class="text-decoration-none text-muted d-block text-center small">Seguir comprando</a>
+
+                        <div th:if="${total > cliente.saldo}"
+                             class="alert alert-danger">
+
+                            No tienes saldo suficiente para realizar esta compra.
+
+                        </div>
+
+                        <div th:if="${total <= cliente.saldo}"
+                             class="alert alert-info">
+
+                            Tienes saldo suficiente para realizar tu compra.
+
+                        </div>
+
+                        <a th:if="${total <= cliente.saldo}"
+                           th:href="@{/direccion}"
+                           class="btn btn-danger w-100 mb-3">
+
+                            Continuar compra
+
+                        </a>
+
+                        <button th:if="${total > cliente.saldo}"
+                                type="button"
+                                class="btn btn-secondary w-100 mb-3"
+                                disabled>
+
+                            Saldo insuficiente
+
+                        </button>
+
+                        <a th:href="@{/catalogo}"
+                           class="text-decoration-none text-muted d-block text-center small">
+
+                            Seguir comprando
+
+                        </a>
+
                     </div>
+
                 </div>
+
             </div>
+
         </div>
+
     </main>
 
     <footer th:replace="~{fragments/layout :: footer}"></footer>
+
 </body>
+
 </html>

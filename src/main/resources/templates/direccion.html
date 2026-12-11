@@ -1,82 +1,123 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Can&Cat | Dirección de entrega</title>
-    <link rel="stylesheet" th:href="@{/css/estilos.css}">
-</head>
+
+<head th:replace="~{fragments/layout :: head('Can&Cat | Dirección de entrega')}"></head>
+
 <body>
 
-    <header class="encabezado">
-        <a th:href="@{/}" class="logo">
-            <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat">
-        </a>
+    <header th:replace="~{fragments/layout :: header}"></header>
 
-        <nav class="navegacion">
-            <a th:href="@{/}">Inicio</a>
-            <a th:href="@{/catalogo}">Productos</a>
-            <a th:href="@{/mis_pedidos}">Mis pedidos</a>
-        </nav>
+    <main class="container py-5">
 
-        <div class="acciones">
-            <a th:href="@{/login}" class="enlace-login">Iniciar sesión</a>
-            <a th:href="@{/registro}" class="boton boton-pequeno">Registrarse</a>
-            <a th:href="@{/carrito}" class="carrito">Carrito</a>
-        </div>
-    </header>
+        <div class="text-center mb-4">
 
-    <main class="seccion">
+            <h2 class="fw-bold text-danger">
+                Dirección de entrega
+            </h2>
 
-        <div class="titulo-seccion">
-            <h2>Dirección de entrega</h2>
-            <p>Indica dónde deseas recibir tu pedido.</p>
-        </div>
-
-        <section class="tarjeta-formulario">
-
-            <h2>Registrar dirección</h2>
-            <p class="texto-ayuda">Completa los datos de entrega.</p>
-
-            <form action="confirmacion.html">
-
-                <div class="campo">
-                    <label for="direccion">Dirección</label>
-                    <input type="text" id="direccion" name="direccion"
-                           placeholder="Ej. Av. Los Olivos 123" required>
-                </div>
-
-                <div class="campo">
-                    <label for="distrito">Distrito</label>
-                    <input type="text" id="distrito" name="distrito"
-                           placeholder="Ingresa tu distrito" required>
-                </div>
-
-                <div class="campo">
-                    <label for="referencia">Referencia</label>
-                    <input type="text" id="referencia" name="referencia"
-                           placeholder="Ej. Frente al parque principal">
-                </div>
-
-                <button type="submit" class="boton boton-completo">
-                    Continuar
-                </button>
-
-            </form>
-
-            <p class="texto-registro">
-                <a th:href="@{/carrito.html}">Volver al carrito</a>
+            <p class="text-muted">
+                Indica dónde deseas recibir tu pedido.
             </p>
 
-        </section>
+        </div>
+
+        <div class="card shadow-sm border-0 mx-auto"
+             style="max-width: 600px;">
+
+            <div class="card-body p-4">
+
+                <div class="alert alert-info">
+
+                    Total de tu compra:
+
+                    <strong th:text="'S/ ' + ${#numbers.formatDecimal(total, 1, 2)}">
+                        S/ 0.00
+                    </strong>
+
+                </div>
+
+                <div th:if="${error != null}"
+                     th:text="${error}"
+                     class="alert alert-danger">
+                </div>
+
+                <form th:action="@{/direccion}" method="post">
+
+                    <div class="mb-3">
+
+                        <label for="direccion"
+                               class="form-label fw-bold">
+                            Dirección
+                        </label>
+
+                        <input type="text"
+                               id="direccion"
+                               name="direccion"
+                               class="form-control"
+                               placeholder="Ej. Av. Los Olivos 123"
+                               maxlength="255"
+                               required>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label for="distrito"
+                               class="form-label fw-bold">
+                            Distrito
+                        </label>
+
+                        <input type="text"
+                               id="distrito"
+                               name="distrito"
+                               class="form-control"
+                               placeholder="Ingresa tu distrito"
+                               maxlength="100"
+                               required>
+
+                    </div>
+
+                    <div class="mb-4">
+
+                        <label for="referencia"
+                               class="form-label fw-bold">
+                            Referencia
+                        </label>
+
+                        <textarea id="referencia"
+                                  name="referencia"
+                                  class="form-control"
+                                  rows="3"
+                                  maxlength="255"
+                                  placeholder="Ej. Frente al parque principal"></textarea>
+
+                    </div>
+
+                    <button type="submit"
+                            class="btn btn-danger w-100 py-2">
+
+                        Continuar al pago
+
+                    </button>
+
+                </form>
+
+                <a th:href="@{/carrito}"
+                   class="d-block text-center mt-3 text-muted">
+
+                    Volver al carrito
+
+                </a>
+
+            </div>
+
+        </div>
 
     </main>
 
-    <footer class="pie">
-        <h2>Can&Cat</h2>
-        <p>Todo lo que tus mascotas necesitan, en un solo lugar.</p>
-        <p class="copyright">© 2026 Can&Cat. Todos los derechos reservados.</p>
-    </footer>
+    <footer th:replace="~{fragments/layout :: footer}"></footer>
 
 </body>
+
 </html>
