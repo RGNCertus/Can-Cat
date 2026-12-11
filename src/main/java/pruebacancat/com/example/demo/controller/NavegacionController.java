@@ -109,5 +109,5 @@ public class NavegacionController {
 
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Producto no encontrado");
         }
-      
+    }
 }
