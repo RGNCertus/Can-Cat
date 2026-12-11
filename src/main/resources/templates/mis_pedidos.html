@@ -16,26 +16,26 @@
             </h2>
 
             <p class="text-muted"
-               th:text="#{pedidos.descripcion}">
+                th:text="#{pedidos.descripcion}">
             </p>
 
         </div>
 
         <div th:if="${#lists.isEmpty(pedidos)}"
-             class="card shadow-sm border-0 text-center p-5">
+                class="card shadow-sm border-0 text-center p-5">
 
             <h3 class="fw-bold text-danger"
                 th:text="#{pedidos.vacio}">
             </h3>
 
             <p class="text-muted"
-               th:text="#{pedidos.vacio.descripcion}">
+                th:text="#{pedidos.vacio.descripcion}">
             </p>
 
         </div>
 
         <div th:unless="${#lists.isEmpty(pedidos)}"
-             class="card shadow-sm border-0">
+                class="card shadow-sm border-0">
 
             <div class="card-body p-0">
 
@@ -81,38 +81,38 @@
                                 <td th:switch="${pedido.estado}">
 
                                     <span th:case="'Pagado'"
-                                          class="badge bg-success"
-                                          th:text="#{pedidos.pagado}">
+                                        class="badge bg-success"
+                                        th:text="#{pedidos.pagado}">
                                     </span>
 
                                     <span th:case="'Pendiente'"
-                                          class="badge bg-warning text-dark"
-                                          th:text="#{pedidos.pendiente}">
+                                        class="badge bg-warning text-dark"
+                                        th:text="#{pedidos.pendiente}">
                                     </span>
 
                                     <span th:case="'En preparación'"
-                                          class="badge bg-info text-dark"
-                                          th:text="#{pedidos.preparacion}">
+                                        class="badge bg-info text-dark"
+                                        th:text="#{pedidos.preparacion}">
                                     </span>
 
                                     <span th:case="'Enviado'"
-                                          class="badge bg-primary"
-                                          th:text="#{pedidos.enviado}">
+                                        class="badge bg-primary"
+                                        th:text="#{pedidos.enviado}">
                                     </span>
 
                                     <span th:case="'Entregado'"
-                                          class="badge bg-success"
-                                          th:text="#{pedidos.entregado}">
+                                        class="badge bg-success"
+                                        th:text="#{pedidos.entregado}">
                                     </span>
 
                                     <span th:case="'Cancelado'"
-                                          class="badge bg-danger"
-                                          th:text="#{pedidos.cancelado}">
+                                        class="badge bg-danger"
+                                        th:text="#{pedidos.cancelado}">
                                     </span>
 
                                     <span th:case="*"
-                                          class="badge bg-secondary"
-                                          th:text="${pedido.estado}">
+                                        class="badge bg-secondary"
+                                        th:text="${pedido.estado}">
                                     </span>
 
                                 </td>
@@ -120,8 +120,8 @@
                                 <td class="text-end px-4">
 
                                     <a th:href="@{/pedido/detalle/{id}(id=${pedido.idPedido})}"
-                                       class="btn btn-outline-danger btn-sm"
-                                       th:text="#{pedidos.detalle}">
+                                        class="btn btn-outline-danger btn-sm"
+                                        th:text="#{pedidos.detalle}">
                                     </a>
 
                                 </td>
@@ -141,8 +141,8 @@
         <div class="text-center mt-5">
 
             <a th:href="@{/catalogo}"
-               class="btn btn-danger px-5"
-               th:text="#{carrito.seguir}">
+                class="btn btn-danger px-5"
+                th:text="#{carrito.seguir}">
             </a>
 
         </div>

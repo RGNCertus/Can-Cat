@@ -38,8 +38,8 @@
                 <p th:text="#{perfil.usarsaldo}"></p>
 
                 <a th:href="@{/catalogo}"
-                   class="boton"
-                   th:text="#{perfil.productos}">
+                    class="boton"
+                    th:text="#{perfil.productos}">
                 </a>
 
             </div>
@@ -49,52 +49,52 @@
             <div class="campo">
 
                 <label for="nombres"
-                       th:text="#{registro.nombres}">
+                        th:text="#{registro.nombres}">
                 </label>
 
                 <input type="text"
-                       id="nombres"
-                       th:value="${cliente.nombres}"
-                       readonly>
+                        id="nombres"
+                        th:value="${cliente.nombres}"
+                        readonly>
 
             </div>
 
             <div class="campo">
 
                 <label for="apellidos"
-                       th:text="#{registro.apellidos}">
+                        th:text="#{registro.apellidos}">
                 </label>
 
                 <input type="text"
-                       id="apellidos"
-                       th:value="${cliente.apellidos}"
-                       readonly>
+                        id="apellidos"
+                        th:value="${cliente.apellidos}"
+                        readonly>
 
             </div>
 
             <div class="campo">
 
                 <label for="dni"
-                       th:text="#{registro.dni}">
+                        th:text="#{registro.dni}">
                 </label>
 
                 <input type="text"
-                       id="dni"
-                       th:value="${cliente.dni}"
-                       readonly>
+                        id="dni"
+                        th:value="${cliente.dni}"
+                        readonly>
 
             </div>
 
             <div class="campo">
 
                 <label for="correo"
-                       th:text="#{auth.correo}">
+                        th:text="#{auth.correo}">
                 </label>
 
                 <input type="email"
-                       id="correo"
-                       th:value="${cliente.correo}"
-                       readonly>
+                        id="correo"
+                        th:value="${cliente.correo}"
+                        readonly>
 
             </div>
 
@@ -103,8 +103,8 @@
                 <h3 th:text="#{perfil.direcciones}"></h3>
 
                 <a th:href="@{/direccion}"
-                   class="enlace-editar"
-                   th:text="#{perfil.editar}">
+                    class="enlace-editar"
+                    th:text="#{perfil.editar}">
                 </a>
 
             </div>
@@ -112,8 +112,8 @@
             <div class="centrado" style="margin: 25px 0;">
 
                 <a th:href="@{/mis_pedidos}"
-                   class="enlace-editar"
-                   th:text="#{perfil.consultar}">
+                    class="enlace-editar"
+                    th:text="#{perfil.consultar}">
                 </a>
 
             </div>

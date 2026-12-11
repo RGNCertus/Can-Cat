@@ -9,92 +9,55 @@
 </head>
 <body>
 
-    <header class="encabezado d-flex flex-wrap align-items-center justify-content-between px-4 py-2 bg-white shadow-sm">
+    <header th:fragment="header" class="encabezado d-flex flex-wrap align-items-center justify-content-between px-4 py-2 bg-white shadow-sm">
 
         <a th:href="@{/}" class="logo">
             <img th:src="@{/img/logo.png}" alt="Can&Cat" style="height: 60px;">
         </a>
 
         <nav class="navegacion d-flex flex-wrap gap-4">
-
-            <a th:href="@{/(lang=${#locale.language})}"
-               class="text-decoration-none text-secondary"
-               th:text="#{nav.inicio}">Inicio</a>
-
-            <a th:href="@{/catalogo(lang=${#locale.language})}"
-               class="text-decoration-none text-secondary"
-               th:text="#{nav.productos}">Productos</a>
-
-            <a th:href="@{/mis_pedidos(lang=${#locale.language})}"
-               class="text-decoration-none text-secondary"
-               th:text="#{nav.pedidos}">Mis pedidos</a>
-
+            <a th:href="@{/(lang=${#locale.language})}" class="text-decoration-none text-secondary" th:text="#{nav.inicio}">Inicio</a>
+            <a th:href="@{/catalogo(lang=${#locale.language})}" class="text-decoration-none text-secondary" th:text="#{nav.productos}">Productos</a>
+            <a th:href="@{/mis_pedidos(lang=${#locale.language})}" class="text-decoration-none text-secondary" th:text="#{nav.pedidos}">Mis pedidos</a>
         </nav>
 
         <div class="acciones d-flex flex-wrap align-items-center gap-3">
 
-            <a th:href="@{/login(lang=${#locale.language})}"
-               class="text-decoration-none text-secondary"
-               th:text="#{nav.login}">Iniciar sesión</a>
+            <div th:if="${session.clienteLogueado == null}" class="d-flex gap-3 align-items-center">
+                <a th:href="@{/login(lang=${#locale.language})}" class="text-decoration-none text-secondary" th:text="#{nav.login}">Iniciar sesión</a>
+                <a th:href="@{/registro(lang=${#locale.language})}" class="btn btn-danger btn-sm" th:text="#{nav.registro}">Registrarse</a>
+            </div>
 
-            <a th:href="@{/registro(lang=${#locale.language})}"
-               class="btn btn-danger btn-sm"
-               th:text="#{nav.registro}">Registrarse</a>
+            <div th:if="${session.clienteLogueado != null}" class="d-flex gap-3 align-items-center">
+                <a th:href="@{/perfil(lang=${#locale.language})}" class="text-decoration-none text-secondary">Mi perfil</a>
+                <form th:action="@{/logout}" method="post" class="m-0">
+                    <button type="submit" class="btn btn-outline-danger btn-sm">Cerrar Sesión</button>
+                </form>
+            </div>
 
-            <a th:href="@{/carrito(lang=${#locale.language})}"
-               class="text-decoration-none text-danger fw-bold"
-               th:text="#{nav.carrito}">Carrito</a>
+            <a th:href="@{/carrito(lang=${#locale.language})}" class="text-decoration-none text-danger fw-bold" th:text="#{nav.carrito}">Carrito</a>
 
-            <select id="selectorIdioma"
-        class="form-select form-select-sm"
-        style="width: 135px;"
-        onchange="cambiarIdioma(this.value)">
-
-    <option value="es"
-            th:selected="${#locale.language == 'es'}">
-        Español
-    </option>
-
-    <option value="en"
-            th:selected="${#locale.language == 'en'}">
-        English
-    </option>
-
-    <option value="pt"
-            th:selected="${#locale.language == 'pt'}">
-        Português
-    </option>
-
-</select>
-
-<script>
-    function cambiarIdioma(idioma) {
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", idioma);
-        window.location.assign(url.toString());
-    }
-</script>
-
+            <select id="selectorIdioma" class="form-select form-select-sm" style="width: 135px;" onchange="cambiarIdioma(this.value)">
+                <option value="es" th:selected="${#locale.language == 'es'}">Español</option>
+                <option value="en" th:selected="${#locale.language == 'en'}">English</option>
+                <option value="pt" th:selected="${#locale.language == 'pt'}">Português</option>
+            </select>
         </div>
-
     </header>
 
-    <footer class="pie text-center py-4 mt-5"
-            style="background-color: #9E1B1B; color: white;">
-
+    <footer th:fragment="footer" class="pie text-center py-4 mt-5" style="background-color: #9E1B1B; color: white;">
         <h2>Can&Cat</h2>
-
-        <p th:text="#{footer.descripcion}">
-            Todo lo que tus mascotas necesitan, en un solo lugar.
-        </p>
-
-        <p class="copyright mb-0"
-           style="color: #d8dfd9;"
-           th:text="#{footer.derechos}">
-            © 2026 Can&Cat. Todos los derechos reservados.
-        </p>
-
+        <p th:text="#{footer.descripcion}">Todo lo que tus mascotas necesitan, en un solo lugar.</p>
+        <p class="copyright mb-0" style="color: #d8dfd9;" th:text="#{footer.derechos}">© 2026 Can&Cat. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+        function cambiarIdioma(idioma) {
+            const url = new URL(window.location.href);
+            url.searchParams.set("lang", idioma);
+            window.location.assign(url.toString());
+        }
+    </script>
 
 </body>
 </html>

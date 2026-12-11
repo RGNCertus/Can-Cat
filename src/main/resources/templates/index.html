@@ -16,7 +16,7 @@
                 <div class="col-md-6 mb-4 mb-md-0">
 
                     <p class="text-uppercase text-danger fw-bold mb-1"
-                       th:text="#{inicio.etiqueta}">
+                        th:text="#{inicio.etiqueta}">
                     </p>
 
                     <h1 class="display-5 fw-bold mb-3"
@@ -24,12 +24,12 @@
                     </h1>
 
                     <p class="lead text-muted mb-4"
-                       th:text="#{inicio.descripcion}">
+                        th:text="#{inicio.descripcion}">
                     </p>
 
                     <a th:href="@{/catalogo(lang=${#locale.language})}"
-                       class="btn btn-danger btn-lg"
-                       th:text="#{inicio.verproductos}">
+                        class="btn btn-danger btn-lg"
+                        th:text="#{inicio.verproductos}">
                     </a>
 
                 </div>
@@ -37,8 +37,8 @@
                 <div class="col-md-6 text-center">
 
                     <img th:src="@{/img/banner.jpg}"
-                         th:alt="#{inicio.banner}"
-                         class="img-fluid rounded shadow">
+                            th:alt="#{inicio.banner}"
+                            class="img-fluid rounded shadow">
 
                 </div>
 
@@ -55,7 +55,7 @@
                 </h2>
 
                 <p class="text-muted"
-                   th:text="#{inicio.categorias.descripcion}">
+                    th:text="#{inicio.categorias.descripcion}">
                 </p>
 
             </div>
@@ -65,12 +65,12 @@
                 <div class="col-6 col-md-3 mb-4">
 
                     <a th:href="@{/catalogo(lang=${#locale.language})}"
-                       class="text-decoration-none text-dark">
+                        class="text-decoration-none text-dark">
 
                         <img th:src="@{/img/categoria1.jpg}"
-                             th:alt="#{catalogo.alimentos}"
-                             class="img-fluid rounded-circle mb-2 shadow-sm"
-                             style="width: 120px; height: 120px; object-fit: cover;">
+                                th:alt="#{catalogo.alimentos}"
+                                class="img-fluid rounded-circle mb-2 shadow-sm"
+                                style="width: 120px; height: 120px; object-fit: cover;">
 
                         <h5 th:text="#{catalogo.alimentos}"></h5>
 
@@ -81,12 +81,12 @@
                 <div class="col-6 col-md-3 mb-4">
 
                     <a th:href="@{/catalogo(lang=${#locale.language})}"
-                       class="text-decoration-none text-dark">
+                        class="text-decoration-none text-dark">
 
                         <img th:src="@{/img/categoria2.jpg}"
-                             th:alt="#{catalogo.juguetes}"
-                             class="img-fluid rounded-circle mb-2 shadow-sm"
-                             style="width: 120px; height: 120px; object-fit: cover;">
+                                th:alt="#{catalogo.juguetes}"
+                                class="img-fluid rounded-circle mb-2 shadow-sm"
+                                style="width: 120px; height: 120px; object-fit: cover;">
 
                         <h5 th:text="#{catalogo.juguetes}"></h5>
 
@@ -97,12 +97,12 @@
                 <div class="col-6 col-md-3 mb-4">
 
                     <a th:href="@{/catalogo(lang=${#locale.language})}"
-                       class="text-decoration-none text-dark">
+                        class="text-decoration-none text-dark">
 
                         <img th:src="@{/img/categoria3.jpg}"
-                             th:alt="#{catalogo.accesorios}"
-                             class="img-fluid rounded-circle mb-2 shadow-sm"
-                             style="width: 120px; height: 120px; object-fit: cover;">
+                                th:alt="#{catalogo.accesorios}"
+                                class="img-fluid rounded-circle mb-2 shadow-sm"
+                                style="width: 120px; height: 120px; object-fit: cover;">
 
                         <h5 th:text="#{catalogo.accesorios}"></h5>
 
@@ -113,12 +113,12 @@
                 <div class="col-6 col-md-3 mb-4">
 
                     <a th:href="@{/catalogo(lang=${#locale.language})}"
-                       class="text-decoration-none text-dark">
+                        class="text-decoration-none text-dark">
 
                         <img th:src="@{/img/categoria4.jpg}"
-                             th:alt="#{catalogo.higiene}"
-                             class="img-fluid rounded-circle mb-2 shadow-sm"
-                             style="width: 120px; height: 120px; object-fit: cover;">
+                                th:alt="#{catalogo.higiene}"
+                                class="img-fluid rounded-circle mb-2 shadow-sm"
+                                style="width: 120px; height: 120px; object-fit: cover;">
 
                         <h5 th:text="#{catalogo.higiene}"></h5>
 
@@ -139,7 +139,7 @@
                 </h2>
 
                 <p class="text-muted"
-                   th:text="#{inicio.destacados.descripcion}">
+                    th:text="#{inicio.destacados.descripcion}">
                 </p>
 
             </div>
@@ -147,14 +147,14 @@
             <div class="row">
 
                 <div class="col-md-4 mb-4"
-                     th:each="prod : ${productosDestacados}">
+                        th:each="prod : ${productosDestacados}">
 
                     <div class="card h-100 shadow-sm border-0">
 
                         <img th:src="${prod.imagenUrl}"
-                             class="card-img-top"
-                             th:alt="${prod.nombre}"
-                             style="height: 200px; object-fit: cover;">
+                                class="card-img-top"
+                                th:alt="${prod.nombre}"
+                                style="height: 200px; object-fit: cover;">
 
                         <div class="card-body text-center">
 
@@ -162,35 +162,35 @@
                                 th:switch="${prod.nombre}">
 
                                 <span th:case="'Alimento para perros'"
-                                      th:text="#{producto.1}"></span>
+                                        th:text="#{producto.1}"></span>
 
                                 <span th:case="'Juguete para gatos'"
-                                      th:text="#{producto.2}"></span>
+                                        th:text="#{producto.2}"></span>
 
                                 <span th:case="'Arnés para perros'"
-                                      th:text="#{producto.3}"></span>
+                                        th:text="#{producto.3}"></span>
 
                                 <span th:case="'Alimento para gatos'"
-                                      th:text="#{producto.4}"></span>
+                                        th:text="#{producto.4}"></span>
 
                                 <span th:case="'Shampoo para mascotas'"
-                                      th:text="#{producto.5}"></span>
+                                        th:text="#{producto.5}"></span>
 
                                 <span th:case="'Plato de acero inoxidable'"
-                                      th:text="#{producto.6}"></span>
+                                        th:text="#{producto.6}"></span>
 
                                 <span th:case="*"
-                                      th:text="${prod.nombre}"></span>
+                                        th:text="${prod.nombre}"></span>
 
                             </h5>
 
                             <p class="card-text text-danger fw-bold fs-5"
-                               th:text="'S/ ' + ${#numbers.formatDecimal(prod.precio, 1, 2)}">
+                                th:text="'S/ ' + ${#numbers.formatDecimal(prod.precio, 1, 2)}">
                             </p>
 
                             <a th:href="@{/producto/detalle/{id}(id=${prod.idProducto},lang=${#locale.language})}"
-                               class="btn btn-outline-dark w-100"
-                               th:text="#{catalogo.ver}">
+                                class="btn btn-outline-dark w-100"
+                                th:text="#{catalogo.ver}">
                             </a>
 
                         </div>
@@ -204,8 +204,8 @@
             <div class="text-center mt-4">
 
                 <a th:href="@{/catalogo(lang=${#locale.language})}"
-                   class="btn btn-danger btn-lg px-5"
-                   th:text="#{inicio.vercatalogo}">
+                    class="btn btn-danger btn-lg px-5"
+                    th:text="#{inicio.vercatalogo}">
                 </a>
 
             </div>
