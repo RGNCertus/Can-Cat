@@ -1,3 +1,4 @@
+
 package pruebacancat.com.example.demo.entities;
 
 import jakarta.persistence.*;
@@ -29,4 +30,7 @@ public class Cliente {
 
     @Column(nullable = false, length = 8)
     private String dni;
+
+    @Column(nullable = false, columnDefinition = "DOUBLE DEFAULT 100.00")
+    private Double saldo = 100.00;
 }

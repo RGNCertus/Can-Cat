@@ -1,14 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Can&Cat | Mi perfil</title>
     <link rel="stylesheet" th:href="@{/css/estilos.css}">
 </head>
+
 <body>
 
     <header class="encabezado">
+
         <a th:href="@{/}" class="logo">
             <img th:src="@{/img/logo.png}" alt="Logo de Can&Cat">
         </a>
@@ -16,88 +20,146 @@
         <nav class="navegacion">
             <a th:href="@{/}">Inicio</a>
             <a th:href="@{/catalogo}">Productos</a>
-            <a th:href="@{/is_pedidos}">Mis pedidos</a>
+            <a th:href="@{/mis_pedidos}">Mis pedidos</a>
         </nav>
 
         <div class="acciones">
             <a th:href="@{/perfil}" class="enlace-login">Mi perfil</a>
             <a th:href="@{/carrito}" class="carrito">Carrito</a>
         </div>
+
     </header>
 
     <main class="seccion">
 
         <div class="titulo-seccion">
-            <h2>Mi perfil</h2>
-            <p>Consulta y actualiza tu información personal.</p>
+
+            <h2 th:text="'Bienvenido, ' + ${cliente.nombres}">
+                Bienvenido
+            </h2>
+
+            <p>Consulta tu información personal y saldo disponible.</p>
+
         </div>
 
         <section class="tarjeta-formulario perfil-formulario">
 
+            <div style="background: #e8f5e9;
+                        border: 1px solid #c8e6c9;
+                        padding: 25px;
+                        border-radius: 12px;
+                        margin-bottom: 30px;
+                        text-align: center;">
+
+                <h3 style="color: #166534;">
+                    Saldo disponible
+                </h3>
+
+                <h2 style="color: #198754; font-size: 36px;"
+                    th:text="'S/ ' + ${#numbers.formatDecimal(cliente.saldo, 1, 'COMMA', 2, 'POINT')}">
+                    S/ 100.00
+                </h2>
+
+                <p>Utiliza tu saldo para comprar productos en Can&Cat.</p>
+
+                <a th:href="@{/catalogo}" class="boton">
+                    Ver productos
+                </a>
+
+            </div>
+
             <h2>Datos personales</h2>
 
-            <form>
+            <div class="campo">
 
-                <div class="campo">
-                    <label for="nombres">Nombres</label>
-                    <input type="text" id="nombres" value="Juan Carlos">
-                </div>
+                <label for="nombres">Nombres</label>
 
-                <div class="campo">
-                    <label for="apellidos">Apellidos</label>
-                    <input type="text" id="apellidos" value="Pérez López">
-                </div>
+                <input type="text"
+                       id="nombres"
+                       th:value="${cliente.nombres}"
+                       readonly>
 
-                <div class="campo">
-                    <label for="dni">DNI</label>
-                    <input type="text" id="dni" value="12345678" maxlength="8">
-                </div>
+            </div>
 
-                <div class="campo">
-                    <label for="correo">Correo electrónico</label>
-                    <input type="email" id="correo" value="juan@email.com">
-                </div>
+            <div class="campo">
 
-                <div class="campo">
-                    <label for="telefono">Teléfono</label>
-                    <input type="tel" id="telefono" value="999888777">
-                </div>
+                <label for="apellidos">Apellidos</label>
 
-                <button type="submit" class="boton boton-completo">
-                    Guardar cambios
-                </button>
+                <input type="text"
+                       id="apellidos"
+                       th:value="${cliente.apellidos}"
+                       readonly>
 
-            </form>
+            </div>
+
+            <div class="campo">
+
+                <label for="dni">DNI</label>
+
+                <input type="text"
+                       id="dni"
+                       th:value="${cliente.dni}"
+                       readonly>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="correo">Correo electrónico</label>
+
+                <input type="email"
+                       id="correo"
+                       th:value="${cliente.correo}"
+                       readonly>
+
+            </div>
 
             <div class="direcciones-perfil">
-                <h3>Mis direcciones</h3>
 
-                <div class="direccion-guardada">
-                    <p><strong>Dirección principal</strong></p>
-                    <p>Av. Los Olivos 123 - Santa Anita</p>
-                    <p>Referencia: Frente al parque principal</p>
-                </div>
+                <h3>Mis direcciones</h3>
 
                 <a th:href="@{/direccion}" class="enlace-editar">
                     Agregar o modificar dirección
                 </a>
+
             </div>
 
-            <div class="centrado">
+            <div class="centrado" style="margin: 25px 0;">
+
                 <a th:href="@{/mis_pedidos}" class="enlace-editar">
                     Consultar mis pedidos
                 </a>
+
             </div>
+
+            <form th:action="@{/logout}" method="post">
+
+                <button type="submit"
+                        class="boton boton-completo"
+                        style="background-color: #dc3545; color: white;">
+
+                    Cerrar sesión
+
+                </button>
+
+            </form>
 
         </section>
 
     </main>
 
     <footer class="pie">
+
         <h2>Can&Cat</h2>
+
         <p>Todo lo que tus mascotas necesitan, en un solo lugar.</p>
-        <p class="copyright">© 2026 Can&Cat. Todos los derechos reservados.</p>
+
+        <p class="copyright">
+            © 2026 Can&Cat. Todos los derechos reservados.
+        </p>
+
     </footer>
 
 </body>
+
 </html>

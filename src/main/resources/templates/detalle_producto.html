@@ -1,50 +1,127 @@
+
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
+
 <head th:replace="~{fragments/layout :: head('Can&Cat | Detalle del Producto')}"></head>
+
 <body>
+
     <header th:replace="~{fragments/layout :: header}"></header>
+
     <main class="container py-5">
+
         <div class="mb-4">
-            <a th:href="@{/catalogo}" class="btn btn-outline-secondary">← Volver al catálogo</a>
+            <a th:href="@{/catalogo}" class="btn btn-outline-secondary">
+                ← Volver al catálogo
+            </a>
         </div>
 
-        <div class="row bg-white p-4 rounded shadow-sm" th:if="${producto != null}">
+        <div class="row bg-white p-4 rounded shadow-sm"
+             th:if="${producto != null}">
+
             <div class="col-md-6 mb-4">
-                <img th:src="${producto.imagenUrl}" class="img-fluid rounded" alt="Producto" style="max-height: 400px; object-fit: cover; width: 100%;">
+
+                <img th:src="${producto.imagenUrl}"
+                     class="img-fluid rounded"
+                     alt="Producto"
+                     style="max-height: 400px; object-fit: cover; width: 100%;">
+
             </div>
-            
+
             <div class="col-md-6">
-                <p class="text-muted text-uppercase fw-bold mb-1" th:text="${producto.categoria.nombre}">Categoría</p>
-                <h1 class="fw-bold text-danger mb-3" th:text="${producto.nombre}">Nombre del Producto</h1>
-                <h3 class="text-danger mb-4" th:text="'S/ ' + ${producto.precio}">S/ 0.00</h3>
+
+                <p class="text-muted text-uppercase fw-bold mb-1"
+                   th:text="${producto.categoria.nombre}">
+                    Categoría
+                </p>
+
+                <h1 class="fw-bold text-danger mb-3"
+                    th:text="${producto.nombre}">
+                    Nombre del producto
+                </h1>
+
+                <h3 class="text-danger mb-4"
+                    th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 2)}">
+                    S/ 0.00
+                </h3>
+
                 <p class="lead">
-                    <strong>Disponibilidad:</strong> 
-                    <span th:if="${producto.stock > 0}" class="text-success fw-bold">Producto disponible (<span th:text="${producto.stock}">0</span> unidades)</span>
-                    <span th:if="${producto.stock == 0}" class="text-danger fw-bold">Agotado</span>
+
+                    <strong>Disponibilidad:</strong>
+
+                    <span th:if="${producto.stock > 0}"
+                          class="text-success fw-bold">
+
+                        Producto disponible
+                        (<span th:text="${producto.stock}">0</span> unidades)
+
+                    </span>
+
+                    <span th:if="${producto.stock == 0}"
+                          class="text-danger fw-bold">
+                        Agotado
+                    </span>
+
                 </p>
 
                 <hr>
 
                 <h5 class="fw-bold mt-4">Descripción</h5>
-                <p class="text-muted">Este es un excelente producto para el cuidado de tu mascota. Calidad garantizada por Can&Cat.</p>
 
-                <h5 class="fw-bold mt-4">Cantidad</h5>
-                <input type="number" value="1" min="1" class="form-control mb-4" style="max-width: 100px;">
+                <p class="text-muted">
+                    Este es un excelente producto para el cuidado
+                    de tu mascota. Calidad garantizada por Can&Cat.
+                </p>
 
-                <button class="btn btn-danger btn-lg w-100" th:disabled="${producto.stock == 0}">
-                    Agregar al carrito
-                </button>
+                <form th:action="@{/carrito/agregar}" method="post">
+
+                    <input type="hidden"
+                           name="idProducto"
+                           th:value="${producto.idProducto}">
+
+                    <h5 class="fw-bold mt-4">Cantidad</h5>
+
+                    <input type="number"
+                           name="cantidad"
+                           value="1"
+                           min="1"
+                           th:max="${producto.stock}"
+                           class="form-control mb-4"
+                           style="max-width: 100px;"
+                           th:disabled="${producto.stock == 0}"
+                           required>
+
+                    <button type="submit"
+                            class="btn btn-danger btn-lg w-100"
+                            th:disabled="${producto.stock == 0}">
+
+                        Agregar al carrito
+
+                    </button>
+
+                </form>
+
             </div>
+
         </div>
 
-        <div class="text-center py-5" th:if="${producto == null}">
+        <div class="text-center py-5"
+             th:if="${producto == null}">
+
             <h2 class="text-danger">Producto no encontrado</h2>
+
             <p>El producto que buscas no existe o fue eliminado.</p>
-            <a th:href="@{/catalogo}" class="btn btn-primary mt-3">Volver al catálogo</a>
+
+            <a th:href="@{/catalogo}" class="btn btn-primary mt-3">
+                Volver al catálogo
+            </a>
+
         </div>
 
     </main>
 
     <footer th:replace="~{fragments/layout :: footer}"></footer>
+
 </body>
+
 </html>
