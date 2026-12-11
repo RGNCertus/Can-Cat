@@ -18,10 +18,10 @@
             <div class="col-md-8 col-lg-6">
                 <form th:action="@{/catalogo}" method="get" class="input-group">
                     <input type="text"
-                           name="buscar"
-                           class="form-control"
-                           th:placeholder="#{catalogo.placeholder}"
-                           th:value="${textoBusqueda}">
+                        name="buscar"
+                        class="form-control"
+                        th:placeholder="#{catalogo.placeholder}"
+                        th:value="${textoBusqueda}">
                     <button class="btn btn-danger"
                             type="submit"
                             th:text="#{catalogo.buscar}">
@@ -33,126 +33,106 @@
         <div class="row">
 
             <aside class="col-md-3 mb-4">
-                <div class="card shadow-sm border-0">
-                    <div class="card-body">
 
-                        <h5 class="card-title text-danger fw-bold mb-3"
-                            th:text="#{catalogo.filtrar}">
-                        </h5>
+                <form th:action="@{/catalogo}" method="get">
+                    <div class="card shadow-sm border-0">
+                        <div class="card-body">
 
-                        <h6 class="mt-4 mb-3"
-                            th:text="#{catalogo.categorias}">
-                        </h6>
+                            <h5 class="card-title text-danger fw-bold mb-3"
+                                th:text="#{catalogo.filtrar}">
+                            </h5>
 
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox" id="cat1">
-                            <label class="form-check-label"
-                                   for="cat1"
-                                   th:text="#{catalogo.alimentos}">
-                            </label>
+                            <h6 class="mt-4 mb-3"
+                                th:text="#{catalogo.categorias}">
+                            </h6>
+
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="idCategoria" value="1" id="cat1"
+                                    th:checked="${idCategoriaSeleccionada == 1}">
+                                <label class="form-check-label" for="cat1" th:text="#{catalogo.alimentos}"></label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="idCategoria" value="2" id="cat2"
+                                    th:checked="${idCategoriaSeleccionada == 2}">
+                                <label class="form-check-label" for="cat2" th:text="#{catalogo.juguetes}"></label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="idCategoria" value="3" id="cat3"
+                                    th:checked="${idCategoriaSeleccionada == 3}">
+                                <label class="form-check-label" for="cat3" th:text="#{catalogo.accesorios}"></label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input class="form-check-input" type="radio" name="idCategoria" value="4" id="cat4"
+                                    th:checked="${idCategoriaSeleccionada == 4}">
+                                <label class="form-check-label" for="cat4" th:text="#{catalogo.higiene}"></label>
+                            </div>
+
+                            <h6 class="mt-4 mb-3"
+                                th:text="#{catalogo.precio}">
+                            </h6>
+
+                            <select class="form-select" name="precioMax">
+                                <option value="" th:text="#{catalogo.todos}" th:selected="${precioMaxSeleccionado == null}"></option>
+                                <option value="25" th:text="#{catalogo.hasta25}" th:selected="${precioMaxSeleccionado == 25.0}"></option>
+                                <option value="50" th:text="#{catalogo.hasta50}" th:selected="${precioMaxSeleccionado == 50.0}"></option>
+                                <option value="100" th:text="#{catalogo.hasta100}" th:selected="${precioMaxSeleccionado == 100.0}"></option>
+                            </select>
+
+                            <button type="submit" class="btn btn-danger w-100 mt-4" th:text="#{catalogo.buscar}"></button>
+
+                            <a th:href="@{/catalogo}" class="btn btn-outline-secondary w-100 mt-2">
+                                Limpiar Filtros
+                            </a>
+
                         </div>
-
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox" id="cat2">
-                            <label class="form-check-label"
-                                   for="cat2"
-                                   th:text="#{catalogo.juguetes}">
-                            </label>
-                        </div>
-
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox" id="cat3">
-                            <label class="form-check-label"
-                                   for="cat3"
-                                   th:text="#{catalogo.accesorios}">
-                            </label>
-                        </div>
-
-                        <div class="form-check mb-2">
-                            <input class="form-check-input" type="checkbox" id="cat4">
-                            <label class="form-check-label"
-                                   for="cat4"
-                                   th:text="#{catalogo.higiene}">
-                            </label>
-                        </div>
-
-                        <h6 class="mt-4 mb-3"
-                            th:text="#{catalogo.precio}">
-                        </h6>
-
-                        <select class="form-select">
-                            <option selected th:text="#{catalogo.todos}"></option>
-                            <option value="1" th:text="#{catalogo.hasta25}"></option>
-                            <option value="2" th:text="#{catalogo.hasta50}"></option>
-                            <option value="3" th:text="#{catalogo.hasta100}"></option>
-                        </select>
-
                     </div>
-                </div>
+                </form>
             </aside>
 
             <section class="col-md-9">
                 <div class="row">
 
                     <div class="col-md-6 col-lg-4 mb-4"
-                         th:each="prod : ${listaProductos}">
+                        th:each="prod : ${listaProductos}">
 
                         <div class="card h-100 shadow-sm border-0">
 
                             <img th:src="${prod.imagenUrl}"
-                                 class="card-img-top"
-                                 th:alt="${prod.nombre}"
-                                 style="height: 200px; object-fit: cover;">
+                                class="card-img-top"
+                                th:alt="${prod.nombre}"
+                                style="height: 200px; object-fit: cover;">
 
                             <div class="card-body d-flex flex-column">
 
                                 <h5 class="card-title fw-bold"
                                     th:switch="${prod.nombre}">
-
-                                    <span th:case="'Alimento para perros'"
-                                          th:text="#{producto.1}"></span>
-
-                                    <span th:case="'Juguete para gatos'"
-                                          th:text="#{producto.2}"></span>
-
-                                    <span th:case="'Arnés para perros'"
-                                          th:text="#{producto.3}"></span>
-
-                                    <span th:case="'Alimento para gatos'"
-                                          th:text="#{producto.4}"></span>
-
-                                    <span th:case="'Shampoo para mascotas'"
-                                          th:text="#{producto.5}"></span>
-
-                                    <span th:case="'Plato de acero inoxidable'"
-                                          th:text="#{producto.6}"></span>
-
-                                    <span th:case="*"
-                                          th:text="${prod.nombre}"></span>
-
+                                    <span th:case="'Alimento para perros'" th:text="#{producto.1}"></span>
+                                    <span th:case="'Juguete para gatos'" th:text="#{producto.2}"></span>
+                                    <span th:case="'Arnés para perros'" th:text="#{producto.3}"></span>
+                                    <span th:case="'Alimento para gatos'" th:text="#{producto.4}"></span>
+                                    <span th:case="'Shampoo para mascotas'" th:text="#{producto.5}"></span>
+                                    <span th:case="'Plato de acero inoxidable'" th:text="#{producto.6}"></span>
+                                    <span th:case="*" th:text="${prod.nombre}"></span>
                                 </h5>
 
                                 <p class="card-text text-danger fw-bold fs-5"
-                                   th:text="'S/ ' + ${#numbers.formatDecimal(prod.precio, 1, 2)}">
+                                    th:text="'S/ ' + ${#numbers.formatDecimal(prod.precio, 1, 2)}">
                                 </p>
 
                                 <p class="mb-3">
-
                                     <span class="badge bg-success"
-                                          th:if="${prod.stock > 0}"
-                                          th:text="#{catalogo.disponible}">
+                                        th:if="${prod.stock > 0}"
+                                        th:text="#{catalogo.disponible}">
                                     </span>
-
                                     <span class="badge bg-danger"
-                                          th:if="${prod.stock == 0}"
-                                          th:text="#{catalogo.agotado}">
+                                        th:if="${prod.stock == 0}"
+                                        th:text="#{catalogo.agotado}">
                                     </span>
-
                                 </p>
 
                                 <a th:href="@{/producto/detalle/{id}(id=${prod.idProducto},lang=${#locale.language})}"
-                                   class="btn btn-outline-danger mt-auto w-100"
-                                   th:text="#{catalogo.ver}">
+                                    class="btn btn-outline-danger mt-auto w-100"
+                                    th:text="#{catalogo.ver}">
                                 </a>
 
                             </div>

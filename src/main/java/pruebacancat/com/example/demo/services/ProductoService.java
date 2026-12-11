@@ -35,4 +35,8 @@ public class ProductoService {
     public List<Producto> buscarPorNombre(String nombre) {
         return repository.findByNombreContainingIgnoreCase(nombre);
     }
+
+    public List<Producto> filtrarProductos(Integer idCategoria, Double precioMax) {
+        return repository.filtrarProductos(idCategoria, precioMax);
+    }
 }
