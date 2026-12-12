@@ -13,25 +13,25 @@ public class DataInitializer {
 
     @Bean
     public CommandLineRunner initData(
-            ProductoRepository productoRepo,
-            CategoriaRepository categoriaRepo) {
+        ProductoRepository productoRepo,
+        CategoriaRepository categoriaRepo) {
 
         return args -> {
 
-            Categoria alimentos = obtenerCategoria(
-                    categoriaRepo,
-                    "Alimentos",
-                    "Comida para perros y gatos");
+        Categoria alimentos = obtenerCategoria(
+                categoriaRepo,
+                "Alimentos",
+                "Comida para perros y gatos");
 
             Categoria juguetes = obtenerCategoria(
-                    categoriaRepo,
-                    "Juguetes",
-                    "Productos para el entretenimiento de mascotas");
+                categoriaRepo,
+                "Juguetes",
+                "Productos para el entretenimiento de mascotas");
 
             Categoria accesorios = obtenerCategoria(
-                    categoriaRepo,
-                    "Accesorios",
-                    "Accesorios para perros y gatos");
+                categoriaRepo,
+                "Accesorios",
+                "Accesorios para perros y gatos");
 
             Categoria higiene = obtenerCategoria(
                     categoriaRepo,

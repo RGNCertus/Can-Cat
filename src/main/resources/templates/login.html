@@ -13,8 +13,8 @@
             </a>
 
             <a th:href="@{/}"
-               class="text-decoration-none text-muted"
-               th:text="#{auth.volver}">
+                class="text-decoration-none text-muted"
+                th:text="#{auth.volver}">
             </a>
 
             <select class="form-select form-select-sm"
@@ -47,19 +47,19 @@
     </header>
 
     <main class="container d-flex justify-content-center align-items-center"
-          style="min-height: 70vh;">
+        style="min-height: 70vh;">
 
         <div class="card shadow border-0"
-             style="max-width: 450px; width: 100%;">
+            style="max-width: 450px; width: 100%;">
 
             <div class="card-body p-5">
 
                 <div class="text-center mb-4">
                     <img th:src="@{/img/logo.png}" alt="Can&Cat"
-                         style="height: 70px;" class="mb-3">
+                        style="height: 70px;" class="mb-3">
 
                     <p class="text-muted"
-                       th:text="#{login.bienvenida}">
+                        th:text="#{login.bienvenida}">
                     </p>
                 </div>
 
@@ -68,17 +68,17 @@
                 </h3>
 
                 <p class="text-muted small mb-4"
-                   th:text="#{login.descripcion}">
+                    th:text="#{login.descripcion}">
                 </p>
 
                 <div th:if="${param.registroExitoso != null}"
-                     class="alert alert-success"
-                     th:text="#{login.exito}">
+                    class="alert alert-success"
+                    th:text="#{login.exito}">
                 </div>
 
                 <div th:if="${error != null}"
-                     th:text="${error}"
-                     class="alert alert-danger">
+                    th:text="${error}"
+                    class="alert alert-danger">
                 </div>
 
                 <form th:action="@{/login}" method="post">
@@ -86,34 +86,34 @@
                     <div class="mb-3">
 
                         <label for="correo"
-                               class="form-label fw-bold small"
-                               th:text="#{auth.correo}">
+                            class="form-label fw-bold small"
+                            th:text="#{auth.correo}">
                         </label>
 
                         <input type="email"
-                               class="form-control"
-                               id="correo"
-                               name="correo"
-                               th:placeholder="#{auth.correo.placeholder}"
-                               autocomplete="email"
-                               required>
+                            class="form-control"
+                            id="correo"
+                            name="correo"
+                            th:placeholder="#{auth.correo.placeholder}"
+                            autocomplete="email"
+                            required>
 
                     </div>
 
                     <div class="mb-4">
 
                         <label for="contrasena"
-                               class="form-label fw-bold small"
-                               th:text="#{auth.contrasena}">
+                            class="form-label fw-bold small"
+                            th:text="#{auth.contrasena}">
                         </label>
 
                         <input type="password"
-                               class="form-control"
-                               id="contrasena"
-                               name="contrasena"
-                               th:placeholder="#{login.contrasena.placeholder}"
-                               autocomplete="current-password"
-                               required>
+                            class="form-control"
+                            id="contrasena"
+                            name="contrasena"
+                            th:placeholder="#{login.contrasena.placeholder}"
+                            autocomplete="current-password"
+                            required>
 
                     </div>
 
@@ -129,8 +129,8 @@
                     <span th:text="#{login.sinCuenta}"></span>
 
                     <a th:href="@{/registro}"
-                       class="text-danger text-decoration-none fw-bold"
-                       th:text="#{login.registrate}">
+                        class="text-danger text-decoration-none fw-bold"
+                        th:text="#{login.registrate}">
                     </a>
 
                 </p>

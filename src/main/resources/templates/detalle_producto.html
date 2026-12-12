@@ -16,36 +16,36 @@
         </div>
 
         <div class="row bg-white p-4 rounded shadow-sm"
-             th:if="${producto != null}">
+            th:if="${producto != null}">
 
             <div class="col-md-6 mb-4">
 
                 <img th:src="${producto.imagenUrl}"
-                     class="img-fluid rounded"
-                     th:alt="${producto.nombre}"
-                     style="max-height: 400px; object-fit: cover; width: 100%;">
+                    class="img-fluid rounded"
+                    th:alt="${producto.nombre}"
+                    style="max-height: 400px; object-fit: cover; width: 100%;">
 
             </div>
 
             <div class="col-md-6">
 
                 <p class="text-muted text-uppercase fw-bold mb-1"
-                   th:switch="${producto.categoria.nombre}">
+                    th:switch="${producto.categoria.nombre}">
 
                     <span th:case="'Alimentos'"
-                          th:text="#{catalogo.alimentos}"></span>
+                            th:text="#{catalogo.alimentos}"></span>
 
                     <span th:case="'Juguetes'"
-                          th:text="#{catalogo.juguetes}"></span>
+                            th:text="#{catalogo.juguetes}"></span>
 
                     <span th:case="'Accesorios'"
-                          th:text="#{catalogo.accesorios}"></span>
+                            th:text="#{catalogo.accesorios}"></span>
 
                     <span th:case="'Cuidado e higiene'"
-                          th:text="#{catalogo.higiene}"></span>
+                            th:text="#{catalogo.higiene}"></span>
 
                     <span th:case="*"
-                          th:text="${producto.categoria.nombre}"></span>
+                            th:text="${producto.categoria.nombre}"></span>
 
                 </p>
 
@@ -53,25 +53,25 @@
                     th:switch="${producto.nombre}">
 
                     <span th:case="'Alimento para perros'"
-                          th:text="#{producto.1}"></span>
+                            th:text="#{producto.1}"></span>
 
                     <span th:case="'Juguete para gatos'"
-                          th:text="#{producto.2}"></span>
+                            th:text="#{producto.2}"></span>
 
                     <span th:case="'Arnés para perros'"
-                          th:text="#{producto.3}"></span>
+                            th:text="#{producto.3}"></span>
 
                     <span th:case="'Alimento para gatos'"
-                          th:text="#{producto.4}"></span>
+                            th:text="#{producto.4}"></span>
 
                     <span th:case="'Shampoo para mascotas'"
-                          th:text="#{producto.5}"></span>
+                            th:text="#{producto.5}"></span>
 
                     <span th:case="'Plato de acero inoxidable'"
-                          th:text="#{producto.6}"></span>
+                            th:text="#{producto.6}"></span>
 
                     <span th:case="*"
-                          th:text="${producto.nombre}"></span>
+                            th:text="${producto.nombre}"></span>
 
                 </h1>
 
@@ -84,7 +84,7 @@
                     <strong th:text="#{detalle.disponibilidad}"></strong>
 
                     <span th:if="${producto.stock > 0}"
-                          class="text-success fw-bold">
+                            class="text-success fw-bold">
 
                         <span th:text="#{detalle.disponible}"></span>
 
@@ -94,8 +94,8 @@
                     </span>
 
                     <span th:if="${producto.stock == 0}"
-                          class="text-danger fw-bold"
-                          th:text="#{catalogo.agotado}">
+                        class="text-danger fw-bold"
+                        th:text="#{catalogo.agotado}">
                     </span>
 
                 </p>
@@ -107,28 +107,28 @@
                 </h5>
 
                 <p class="text-muted"
-                   th:text="#{detalle.texto}">
+                    th:text="#{detalle.texto}">
                 </p>
 
                 <form th:action="@{/carrito/agregar}" method="post">
 
                     <input type="hidden"
-                           name="idProducto"
-                           th:value="${producto.idProducto}">
+                        name="idProducto"
+                        th:value="${producto.idProducto}">
 
                     <h5 class="fw-bold mt-4"
                         th:text="#{detalle.cantidad}">
                     </h5>
 
                     <input type="number"
-                           name="cantidad"
-                           value="1"
-                           min="1"
-                           th:max="${producto.stock}"
-                           class="form-control mb-4"
-                           style="max-width: 100px;"
-                           th:disabled="${producto.stock == 0}"
-                           required>
+                        name="cantidad"
+                        value="1"
+                        min="1"
+                        th:max="${producto.stock}"
+                        class="form-control mb-4"
+                        style="max-width: 100px;"
+                        th:disabled="${producto.stock == 0}"
+                        required>
 
                     <button type="submit"
                             class="btn btn-danger btn-lg w-100"
@@ -143,7 +143,7 @@
         </div>
 
         <div class="text-center py-5"
-             th:if="${producto == null}">
+            th:if="${producto == null}">
 
             <h2 class="text-danger"
                 th:text="#{detalle.noencontrado}">
@@ -152,8 +152,8 @@
             <p th:text="#{detalle.error}"></p>
 
             <a th:href="@{/catalogo}"
-               class="btn btn-primary mt-3"
-               th:text="#{detalle.volver}">
+                class="btn btn-primary mt-3"
+                th:text="#{detalle.volver}">
             </a>
 
         </div>

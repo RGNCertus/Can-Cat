@@ -23,8 +23,8 @@
         </div>
 
         <div th:if="${error != null}"
-             th:text="${error}"
-             class="alert alert-danger">
+            th:text="${error}"
+            class="alert alert-danger">
         </div>
 
         <div class="row">
@@ -40,12 +40,12 @@
                         </h4>
 
                         <div th:each="item : ${carrito}"
-                             class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+                            class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
 
                             <img th:src="${item.imagenUrl}"
-                                 th:alt="${item.nombre}"
-                                 class="rounded"
-                                 style="width: 85px; height: 85px; object-fit: contain;">
+                                th:alt="${item.nombre}"
+                                class="rounded"
+                                style="width: 85px; height: 85px; object-fit: contain;">
 
                             <div class="flex-grow-1">
 
@@ -65,7 +65,7 @@
                                 </p>
 
                                 <p class="text-danger fw-bold mb-0"
-                                   th:text="'S/ ' + ${#numbers.formatDecimal(item.subtotal, 1, 2)}">
+                                    th:text="'S/ ' + ${#numbers.formatDecimal(item.subtotal, 1, 2)}">
 
                                     S/ 0.00
 
@@ -112,7 +112,7 @@
                         </p>
 
                         <a th:href="@{/direccion}"
-                           class="btn btn-outline-danger btn-sm">
+                            class="btn btn-outline-danger btn-sm">
 
                             Cambiar dirección
 
@@ -143,8 +143,8 @@
                             </p>
 
                             <small>
-                               Pago mediante el saldo de tu cuenta Can&Cat.                             
-                             </small>
+                                Pago mediante el saldo de tu cuenta Can&Cat.                             
+                            </small>
 
                         </div>
 
@@ -183,7 +183,7 @@
                             <span>Total a pagar</span>
 
                             <span class="text-danger"
-                                  th:text="'S/ ' + ${#numbers.formatDecimal(total, 1, 2)}">
+                                th:text="'S/ ' + ${#numbers.formatDecimal(total, 1, 2)}">
 
                                 S/ 0.00
 
@@ -192,7 +192,7 @@
                         </div>
 
                         <div th:if="${saldoSuficiente}"
-                             class="alert alert-success">
+                            class="alert alert-success">
 
                             <p class="mb-1">
                                 Saldo después del pago
@@ -208,7 +208,7 @@
                         </div>
 
                         <div th:unless="${saldoSuficiente}"
-                             class="alert alert-danger">
+                            class="alert alert-danger">
 
                             No tienes saldo suficiente.
 
@@ -227,7 +227,7 @@
                         </form>
 
                         <a th:href="@{/carrito}"
-                           class="d-block text-center text-muted mt-3">
+                            class="d-block text-center text-muted mt-3">
 
                             Volver al carrito
 

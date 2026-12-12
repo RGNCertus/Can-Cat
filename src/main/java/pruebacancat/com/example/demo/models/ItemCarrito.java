@@ -1,4 +1,3 @@
-
 package pruebacancat.com.example.demo.models;
 
 import java.math.BigDecimal;

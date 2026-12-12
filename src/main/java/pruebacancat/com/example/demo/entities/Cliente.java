@@ -1,4 +1,3 @@
-
 package pruebacancat.com.example.demo.entities;
 
 import jakarta.persistence.*;

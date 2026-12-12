@@ -56,32 +56,32 @@
                                             <div class="d-flex align-items-center gap-3">
 
                                                 <img th:src="${detalle.producto.imagenUrl}"
-                                                     th:alt="${detalle.producto.nombre}"
-                                                     class="rounded"
-                                                     style="width: 75px; height: 75px; object-fit: contain;">
+                                                    th:alt="${detalle.producto.nombre}"
+                                                    class="rounded"
+                                                    style="width: 75px; height: 75px; object-fit: contain;">
 
                                                 <div th:switch="${detalle.producto.nombre}">
 
                                                     <span th:case="'Alimento para perros'"
-                                                          th:text="#{producto.1}"></span>
+                                                        th:text="#{producto.1}"></span>
 
                                                     <span th:case="'Juguete para gatos'"
-                                                          th:text="#{producto.2}"></span>
+                                                        th:text="#{producto.2}"></span>
 
                                                     <span th:case="'Arnés para perros'"
-                                                          th:text="#{producto.3}"></span>
+                                                        th:text="#{producto.3}"></span>
 
                                                     <span th:case="'Alimento para gatos'"
-                                                          th:text="#{producto.4}"></span>
+                                                        th:text="#{producto.4}"></span>
 
                                                     <span th:case="'Shampoo para mascotas'"
-                                                          th:text="#{producto.5}"></span>
+                                                        th:text="#{producto.5}"></span>
 
                                                     <span th:case="'Plato de acero inoxidable'"
-                                                          th:text="#{producto.6}"></span>
+                                                        th:text="#{producto.6}"></span>
 
                                                     <span th:case="*"
-                                                          th:text="${detalle.producto.nombre}"></span>
+                                                        th:text="${detalle.producto.nombre}"></span>
 
                                                 </div>
 
@@ -167,32 +167,32 @@
                             <span th:switch="${pedido.estado}">
 
                                 <span th:case="'Pagado'"
-                                      class="badge bg-success"
-                                      th:text="#{pedidos.pagado}"></span>
+									class="badge bg-success"
+									th:text="#{pedidos.pagado}"></span>
 
                                 <span th:case="'Pendiente'"
-                                      class="badge bg-warning text-dark"
-                                      th:text="#{pedidos.pendiente}"></span>
+									class="badge bg-warning text-dark"
+									th:text="#{pedidos.pendiente}"></span>
 
                                 <span th:case="'En preparación'"
-                                      class="badge bg-info text-dark"
-                                      th:text="#{pedidos.preparacion}"></span>
+									class="badge bg-info text-dark"
+									th:text="#{pedidos.preparacion}"></span>
 
                                 <span th:case="'Enviado'"
-                                      class="badge bg-primary"
-                                      th:text="#{pedidos.enviado}"></span>
+									class="badge bg-primary"
+									th:text="#{pedidos.enviado}"></span>
 
                                 <span th:case="'Entregado'"
-                                      class="badge bg-success"
-                                      th:text="#{pedidos.entregado}"></span>
+									class="badge bg-success"
+									th:text="#{pedidos.entregado}"></span>
 
                                 <span th:case="'Cancelado'"
-                                      class="badge bg-danger"
-                                      th:text="#{pedidos.cancelado}"></span>
+									class="badge bg-danger"
+									th:text="#{pedidos.cancelado}"></span>
 
                                 <span th:case="*"
-                                      class="badge bg-secondary"
-                                      th:text="${pedido.estado}"></span>
+									class="badge bg-secondary"
+									th:text="${pedido.estado}"></span>
 
                             </span>
 
@@ -211,13 +211,13 @@
                         </div>
 
                         <a th:href="@{/mis_pedidos}"
-                           class="btn btn-danger w-100 mt-4"
-                           th:text="#{pedidos.volver}">
+							class="btn btn-danger w-100 mt-4"
+							th:text="#{pedidos.volver}">
                         </a>
 
                         <a th:href="@{/catalogo}"
-                           class="btn btn-outline-secondary w-100 mt-3"
-                           th:text="#{carrito.seguir}">
+							class="btn btn-outline-secondary w-100 mt-3"
+							th:text="#{carrito.seguir}">
                         </a>
 
                     </div>

@@ -11,12 +11,12 @@
 
             <a th:href="@{/}" class="logo">
                 <img th:src="@{/img/logo.png}" alt="Can&Cat"
-                     style="height: 50px;">
+                    style="height: 50px;">
             </a>
 
             <a th:href="@{/}"
-               class="text-decoration-none text-muted"
-               th:text="#{auth.volver}">
+                class="text-decoration-none text-muted"
+                th:text="#{auth.volver}">
             </a>
 
             <select class="form-select form-select-sm"
@@ -52,17 +52,17 @@
     <main class="container d-flex justify-content-center mb-5">
 
         <div class="card shadow border-0"
-             style="max-width: 550px; width: 100%;">
+            style="max-width: 550px; width: 100%;">
 
             <div class="card-body p-5">
 
                 <div class="text-center mb-4">
 
                     <img th:src="@{/img/logo.png}" alt="Can&Cat"
-                         style="height: 70px;" class="mb-3">
+                        style="height: 70px;" class="mb-3">
 
                     <p class="text-muted"
-                       th:text="#{registro.bienvenida}">
+                        th:text="#{registro.bienvenida}">
                     </p>
 
                 </div>
@@ -72,16 +72,16 @@
                 </h3>
 
                 <p class="text-muted small mb-4"
-                   th:text="#{registro.descripcion}">
+                    th:text="#{registro.descripcion}">
                 </p>
 
                 <div class="alert alert-success"
-                     th:text="#{registro.bono}">
+                    th:text="#{registro.bono}">
                 </div>
 
                 <div th:if="${error != null}"
-                     th:text="${error}"
-                     class="alert alert-danger">
+                    th:text="${error}"
+                    class="alert alert-danger">
                 </div>
 
                 <form th:action="@{/registro}" method="post">
@@ -91,34 +91,34 @@
                         <div class="col-md-6">
 
                             <label for="nombres"
-                                   class="form-label fw-bold small"
-                                   th:text="#{registro.nombres}">
+                                class="form-label fw-bold small"
+                                th:text="#{registro.nombres}">
                             </label>
 
                             <input type="text"
-                                   class="form-control"
-                                   id="nombres"
-                                   name="nombres"
-                                   maxlength="100"
-                                   th:placeholder="#{registro.nombres.placeholder}"
-                                   required>
+                                class="form-control"
+                                id="nombres"
+                                name="nombres"
+                                maxlength="100"
+                                th:placeholder="#{registro.nombres.placeholder}"
+                                required>
 
                         </div>
 
                         <div class="col-md-6 mt-3 mt-md-0">
 
                             <label for="apellidos"
-                                   class="form-label fw-bold small"
-                                   th:text="#{registro.apellidos}">
+                                class="form-label fw-bold small"
+                                th:text="#{registro.apellidos}">
                             </label>
 
                             <input type="text"
-                                   class="form-control"
-                                   id="apellidos"
-                                   name="apellidos"
-                                   maxlength="100"
-                                   th:placeholder="#{registro.apellidos.placeholder}"
-                                   required>
+                                class="form-control"
+                                id="apellidos"
+                                name="apellidos"
+                                maxlength="100"
+                                th:placeholder="#{registro.apellidos.placeholder}"
+                                required>
 
                         </div>
 
@@ -127,69 +127,69 @@
                     <div class="mb-3">
 
                         <label for="dni"
-                               class="form-label fw-bold small"
-                               th:text="#{registro.dni}">
+                            class="form-label fw-bold small"
+                            th:text="#{registro.dni}">
                         </label>
 
                         <input type="text"
-                               class="form-control"
-                               id="dni"
-                               name="dni"
-                               th:placeholder="#{registro.dni.placeholder}"
-                               maxlength="8"
-                               pattern="[0-9]{8}"
-                               required>
+                            class="form-control"
+                            id="dni"
+                            name="dni"
+                            th:placeholder="#{registro.dni.placeholder}"
+                            maxlength="8"
+                            pattern="[0-9]{8}"
+                            required>
 
                     </div>
 
                     <div class="mb-3">
 
                         <label for="correo"
-                               class="form-label fw-bold small"
-                               th:text="#{auth.correo}">
+                            class="form-label fw-bold small"
+                            th:text="#{auth.correo}">
                         </label>
 
                         <input type="email"
-                               class="form-control"
-                               id="correo"
-                               name="correo"
-                               maxlength="150"
-                               th:placeholder="#{auth.correo.placeholder}"
-                               required>
+                            class="form-control"
+                            id="correo"
+                            name="correo"
+                            maxlength="150"
+                            th:placeholder="#{auth.correo.placeholder}"
+                            required>
 
                     </div>
 
                     <div class="mb-3">
 
                         <label for="contrasena"
-                               class="form-label fw-bold small"
-                               th:text="#{auth.contrasena}">
+                            class="form-label fw-bold small"
+                            th:text="#{auth.contrasena}">
                         </label>
 
                         <input type="password"
-                               class="form-control"
-                               id="contrasena"
-                               name="contrasena"
-                               minlength="8"
-                               th:placeholder="#{registro.contrasena.placeholder}"
-                               required>
+                            class="form-control"
+                            id="contrasena"
+                            name="contrasena"
+                            minlength="8"
+                            th:placeholder="#{registro.contrasena.placeholder}"
+                            required>
 
                     </div>
 
                     <div class="mb-4">
 
                         <label for="confirmar"
-                               class="form-label fw-bold small"
-                               th:text="#{registro.confirmar}">
+                            class="form-label fw-bold small"
+                            th:text="#{registro.confirmar}">
                         </label>
 
                         <input type="password"
-                               class="form-control"
-                               id="confirmar"
-                               name="confirmar"
-                               minlength="8"
-                               th:placeholder="#{registro.confirmar.placeholder}"
-                               required>
+                            class="form-control"
+                            id="confirmar"
+                            name="confirmar"
+                            minlength="8"
+                            th:placeholder="#{registro.confirmar.placeholder}"
+                            required>
 
                     </div>
 
@@ -205,8 +205,8 @@
                     <span th:text="#{registro.conCuenta}"></span>
 
                     <a th:href="@{/login}"
-                       class="text-danger text-decoration-none fw-bold"
-                       th:text="#{registro.iniciar}">
+                        class="text-danger text-decoration-none fw-bold"
+                        th:text="#{registro.iniciar}">
                     </a>
 
                 </p>
