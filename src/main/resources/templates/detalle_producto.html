@@ -10,7 +10,7 @@
     <main class="container py-5">
 
         <div class="mb-4">
-            <a th:href="@{/catalogo(lang=${#locale.language})}">
+            <a th:href="@{/catalogo}">
                 ← <span th:text="#{detalle.volver}"></span>
             </a>
         </div>
@@ -151,7 +151,7 @@
 
             <p th:text="#{detalle.error}"></p>
 
-            <a th:href="@{/catalogo(lang=${#locale.language})}"
+            <a th:href="@{/catalogo}"
                class="btn btn-primary mt-3"
                th:text="#{detalle.volver}">
             </a>

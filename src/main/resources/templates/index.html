@@ -27,7 +27,7 @@
                         th:text="#{inicio.descripcion}">
                     </p>
 
-                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                    <a th:href="@{/catalogo}"
                         class="btn btn-danger btn-lg"
                         th:text="#{inicio.verproductos}">
                     </a>
@@ -64,7 +64,7 @@
 
                 <div class="col-6 col-md-3 mb-4">
 
-                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                    <a th:href="@{/catalogo}"
                         class="text-decoration-none text-dark">
 
                         <img th:src="@{/img/categoria1.jpg}"
@@ -80,7 +80,7 @@
 
                 <div class="col-6 col-md-3 mb-4">
 
-                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                    <a th:href="@{/catalogo}"
                         class="text-decoration-none text-dark">
 
                         <img th:src="@{/img/categoria2.jpg}"
@@ -96,7 +96,7 @@
 
                 <div class="col-6 col-md-3 mb-4">
 
-                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                    <a th:href="@{/catalogo}"
                         class="text-decoration-none text-dark">
 
                         <img th:src="@{/img/categoria3.jpg}"
@@ -112,7 +112,7 @@
 
                 <div class="col-6 col-md-3 mb-4">
 
-                    <a th:href="@{/catalogo(lang=${#locale.language})}"
+                    <a th:href="@{/catalogo}"
                         class="text-decoration-none text-dark">
 
                         <img th:src="@{/img/categoria4.jpg}"
@@ -188,7 +188,7 @@
                                 th:text="'S/ ' + ${#numbers.formatDecimal(prod.precio, 1, 2)}">
                             </p>
 
-                            <a th:href="@{/producto/detalle/{id}(id=${prod.idProducto},lang=${#locale.language})}"
+                            <a th:href="@{/producto/detalle/{id}(id=${prod.idProducto})}"
                                 class="btn btn-outline-dark w-100"
                                 th:text="#{catalogo.ver}">
                             </a>
@@ -203,7 +203,7 @@
 
             <div class="text-center mt-4">
 
-                <a th:href="@{/catalogo(lang=${#locale.language})}"
+                <a th:href="@{/catalogo}"
                     class="btn btn-danger btn-lg px-5"
                     th:text="#{inicio.vercatalogo}">
                 </a>

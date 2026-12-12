@@ -67,8 +67,7 @@ public class RegistroController {
 
             clienteService.registrar(cliente);
 
-            return "redirect:/login?registroExitoso=true&lang="
-                    + locale.getLanguage();
+            return "redirect:/login?registroExitoso=true";
 
         } catch (IllegalArgumentException e) {
 

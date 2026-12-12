@@ -48,7 +48,7 @@ public class LoginController {
 
         session.setAttribute("clienteLogueado", cliente);
 
-        return "redirect:/perfil?lang=" + locale.getLanguage();
+        return "redirect:/perfil";
     }
 
     @PostMapping("/logout")

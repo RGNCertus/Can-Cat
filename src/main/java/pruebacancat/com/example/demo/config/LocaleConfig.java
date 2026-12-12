@@ -4,6 +4,9 @@ import java.util.Locale;
 import java.util.Enumeration;
 import java.util.Set;
 
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpSession;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.LocaleResolver;
@@ -15,29 +18,55 @@ import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 @Configuration
 public class LocaleConfig implements WebMvcConfigurer {
 
+    private static final Set<String> IDIOMAS = Set.of("es", "en", "pt");
+
+    private Locale detectarIdioma(HttpServletRequest request) {
+
+        Enumeration<Locale> locales = request.getLocales();
+
+        while (locales.hasMoreElements()) {
+
+            Locale locale = locales.nextElement();
+
+            if (IDIOMAS.contains(locale.getLanguage())) {
+
+                return Locale.forLanguageTag(locale.getLanguage());
+            }
+        }
+
+        return Locale.forLanguageTag("es");
+    }
+
     @Bean
     public LocaleResolver localeResolver() {
 
-        SessionLocaleResolver resolver = new SessionLocaleResolver();
+        SessionLocaleResolver resolver = new SessionLocaleResolver() {
 
-        resolver.setDefaultLocaleFunction(request -> {
+            @Override
+            public Locale resolveLocale(HttpServletRequest request) {
 
-            Set<String> idiomas = Set.of("es", "en", "pt");
+                Locale idiomaNavegador = detectarIdioma(request);
 
-            Enumeration<Locale> locales = request.getLocales();
+                HttpSession session = request.getSession();
 
-            while (locales.hasMoreElements()) {
+                String idiomaAnterior = (String) session.getAttribute(
+                        "idiomaNavegador");
 
-                Locale locale = locales.nextElement();
+                if (!idiomaNavegador.getLanguage().equals(idiomaAnterior)) {
 
-                if (idiomas.contains(locale.getLanguage())) {
+                    session.removeAttribute(LOCALE_SESSION_ATTRIBUTE_NAME);
 
-                    return Locale.forLanguageTag(locale.getLanguage());
+                    session.setAttribute(
+                            "idiomaNavegador",
+                            idiomaNavegador.getLanguage()
+                    );
                 }
-            }
 
-            return Locale.forLanguageTag("es");
-        });
+                return super.resolveLocale(request);
+            }
+        };
+
+        resolver.setDefaultLocaleFunction(this::detectarIdioma);
 
         return resolver;
     }

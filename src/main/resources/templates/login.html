@@ -8,11 +8,11 @@
     <header class="bg-white shadow-sm py-3 mb-5">
         <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
 
-            <a th:href="@{/(lang=${#locale.language})}" class="logo">
+            <a th:href="@{/}" class="logo">
                 <img th:src="@{/img/logo.png}" alt="Can&Cat" style="height: 50px;">
             </a>
 
-            <a th:href="@{/(lang=${#locale.language})}"
+            <a th:href="@{/}"
                class="text-decoration-none text-muted"
                th:text="#{auth.volver}">
             </a>
@@ -81,7 +81,7 @@
                      class="alert alert-danger">
                 </div>
 
-                <form th:action="@{/login(lang=${#locale.language})}" method="post">
+                <form th:action="@{/login}" method="post">
 
                     <div class="mb-3">
 
@@ -128,7 +128,7 @@
 
                     <span th:text="#{login.sinCuenta}"></span>
 
-                    <a th:href="@{/registro(lang=${#locale.language})}"
+                    <a th:href="@{/registro}"
                        class="text-danger text-decoration-none fw-bold"
                        th:text="#{login.registrate}">
                     </a>
